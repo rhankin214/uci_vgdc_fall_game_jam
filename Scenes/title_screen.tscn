@@ -1,0 +1,37 @@
+[gd_scene load_steps=3 format=3 uid="uid://mdsv8rknwgdw"]
+
+[ext_resource type="Script" uid="uid://ctrrs0g3o2i60" path="res://Scripts/title_screen.gd" id="1_klylv"]
+
+[sub_resource type="Theme" id="Theme_p3fck"]
+
+[node name="Title Screen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_klylv")
+
+[node name="Start Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 453.0
+offset_top = 270.0
+offset_right = 729.0
+offset_bottom = 372.0
+theme = SubResource("Theme_p3fck")
+text = "Start"
+
+[node name="QuitButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 454.0
+offset_top = 400.0
+offset_right = 730.0
+offset_bottom = 502.0
+theme = SubResource("Theme_p3fck")
+text = "Quit"
+
+[connection signal="pressed" from="Start Button" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]
