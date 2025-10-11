@@ -19,9 +19,14 @@ func _on_timer_timeout() -> void:
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if not body.is_in_group("player"):
-		queue_free()
+		$area_of_effect/CollisionShape2D.disabled = false
+		$"AOE Timer".start()
 
 
 func _on_area_of_effect_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemy"):
 			body.hit()
+
+
+func _on_aoe_timer_timeout() -> void:
+	queue_free()

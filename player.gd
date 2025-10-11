@@ -2,6 +2,8 @@ extends CharacterBody2D
 @export var generic_bottle: PackedScene
 @export var DEFAULT_SPEED = 400.0
 @export var JUMP_VELOCITY = -400.0
+@export var speed_num = 1
+@export var tnt_num = 1
 
 var auto_run = false
 var direction
@@ -38,8 +40,10 @@ func _physics_process(delta: float) -> void:
 
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("bottle_throw"):
-		$AnimationPlayer.play("throw")
-		throw()
+		if tnt_num > 0:
+			tnt_num -= 1
+			$AnimationPlayer.play("throw")
+			throw()
 	
 	if Input.is_action_just_pressed("attack"):
 		$AnimationPlayer.play("attack")
@@ -48,10 +52,11 @@ func _input(_event: InputEvent) -> void:
 		auto_run = !auto_run
 	
 	if Input.is_action_just_pressed("speed_boost"):
-		SPEED *= 1.8
-		$speed_timer.start()
+		if speed_num > 0:
+			speed_num -= 1
+			SPEED *= 1.8
+			$speed_timer.start()
 		
-
 
 func throw():
 	var Projectile = generic_bottle.instantiate()

@@ -24,3 +24,4 @@ shape = SubResource("RectangleShape2D_psp7o")
 
 [node name="Player" parent="." instance=ExtResource("2_mnirw")]
 position = Vector2(0, -13)
+JUMP_VELOCITY = -400.0
