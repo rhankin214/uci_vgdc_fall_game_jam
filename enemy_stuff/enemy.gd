@@ -22,7 +22,6 @@ func _physics_process(delta: float) -> void:
 		velocity.x = walk_speed
 		for i in get_slide_collision_count():
 			var collided_with = get_slide_collision(i).get_collider()
-			print(collided_with.name);
 			if(!collided_with.name.contains("Enemy") && !collided_with.name.contains("Floor")):
 				velocity.x = 0
 			
