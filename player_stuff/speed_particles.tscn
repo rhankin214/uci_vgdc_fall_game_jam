@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://dmsmxytekfgto"]
+
+[sub_resource type="Gradient" id="Gradient_dgjm0"]
+colors = PackedColorArray(0.28718615, 1, 0.033067524, 1, 0, 1, 0.6224129, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_lh3ay"]
+gradient = SubResource("Gradient_dgjm0")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pbwrx"]
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(-4, 4, 0)
+angle_min = -353.69998
+angle_max = 125.20001
+direction = Vector3(0, 3, 0)
+spread = 180.0
+radial_velocity_min = 4.9999776
+radial_velocity_max = 14.999977
+linear_accel_min = 1.9999977
+linear_accel_max = 2.9999976
+scale_min = 3.0
+scale_max = 5.0
+color_ramp = SubResource("GradientTexture1D_lh3ay")
+
+[node name="Speed_particles" type="GPUParticles2D"]
+amount = 55
+lifetime = 3.5
+process_material = SubResource("ParticleProcessMaterial_pbwrx")

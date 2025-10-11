@@ -1,14 +1,72 @@
-[gd_scene load_steps=15 format=3 uid="uid://cfxuvnrbowey6"]
+[gd_scene load_steps=16 format=3 uid="uid://cfxuvnrbowey6"]
 
 [ext_resource type="Script" uid="uid://ciejqmpjydy36" path="res://player_stuff/player.gd" id="1_onrkg"]
 [ext_resource type="PackedScene" uid="uid://bo7npepoy3u1o" path="res://player_stuff/player_bottle.tscn" id="2_hqtel"]
 [ext_resource type="Texture2D" uid="uid://bs5thhpa1jm5q" path="res://player_stuff/PlagueDoctor.png" id="3_gcccv"]
+[ext_resource type="PackedScene" uid="uid://dmsmxytekfgto" path="res://player_stuff/speed_particles.tscn" id="4_43wku"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hqtel"]
 size = Vector2(37, 141)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_onrkg"]
 size = Vector2(53, 127)
+
+[sub_resource type="Animation" id="Animation_smuc6"]
+resource_name = "Fall"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("3_gcccv"), ExtResource("3_gcccv")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_gcccv"]
+resource_name = "Idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("3_gcccv"), ExtResource("3_gcccv")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ajkmv"]
+resource_name = "Jump"
 
 [sub_resource type="Animation" id="Animation_i3pqv"]
 length = 0.001
@@ -48,6 +106,9 @@ tracks/2/keys = {
 "update": 1,
 "values": [ExtResource("3_gcccv")]
 }
+
+[sub_resource type="Animation" id="Animation_43wku"]
+resource_name = "Walk"
 
 [sub_resource type="Animation" id="Animation_onrkg"]
 resource_name = "attack"
@@ -94,66 +155,6 @@ tracks/0/keys = {
 [sub_resource type="Animation" id="Animation_sweqy"]
 resource_name = "throw"
 
-[sub_resource type="Animation" id="Animation_gcccv"]
-resource_name = "Idle"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [ExtResource("3_gcccv"), ExtResource("3_gcccv")]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D:self_modulate")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
-}
-
-[sub_resource type="Animation" id="Animation_43wku"]
-resource_name = "Walk"
-
-[sub_resource type="Animation" id="Animation_ajkmv"]
-resource_name = "Jump"
-
-[sub_resource type="Animation" id="Animation_smuc6"]
-resource_name = "Fall"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:texture")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [ExtResource("3_gcccv"), ExtResource("3_gcccv")]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D:self_modulate")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
-}
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_hqtel"]
 _data = {
 &"Fall": SubResource("Animation_smuc6"),
@@ -171,7 +172,21 @@ script = ExtResource("1_onrkg")
 generic_bottle = ExtResource("2_hqtel")
 DEFAULT_SPEED = 600.0
 JUMP_VELOCITY = -550.0
-tnt_num = 99
+
+[node name="Speed_particles" parent="." instance=ExtResource("4_43wku")]
+position = Vector2(10, -128)
+sub_emitter = NodePath("../Speed_particles3")
+
+[node name="Speed_particles3" parent="." instance=ExtResource("4_43wku")]
+position = Vector2(10, -125)
+sub_emitter = NodePath("../Speed_particles4")
+
+[node name="Speed_particles4" parent="." instance=ExtResource("4_43wku")]
+position = Vector2(10, -120)
+
+[node name="Speed_particles2" parent="." instance=ExtResource("4_43wku")]
+position = Vector2(10, -123)
+sub_emitter = NodePath(".")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(1, -70)
