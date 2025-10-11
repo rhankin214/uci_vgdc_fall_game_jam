@@ -1,15 +1,15 @@
 [gd_scene load_steps=4 format=3 uid="uid://doocxkocogvpq"]
 
-[ext_resource type="Script" uid="uid://dtyui2dfrdnds" path="res://enemy_stuff/enemy.gd" id="1_7a3o0"]
+[ext_resource type="Script" uid="uid://f5e8baf4csc8" path="res://enemy_stuff/zombie.gd" id="1_2ji6t"]
 [ext_resource type="Texture2D" uid="uid://7vs02aanxm1a" path="res://enemy_stuff/Zombie_placeholder.png" id="1_k8lh3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7a3o0"]
-size = Vector2(16, 53.798813)
+size = Vector2(26.980747, 53.798813)
 
-[node name="Enemy" type="CharacterBody2D"]
+[node name="Enemy" type="CharacterBody2D" groups=["enemy"]]
 scale = Vector2(3.2986484, 3.0879166)
 collision_layer = 2
-script = ExtResource("1_7a3o0")
+script = ExtResource("1_2ji6t")
 walk_speed = 200.0
 
 [node name="area" type="CollisionShape2D" parent="."]

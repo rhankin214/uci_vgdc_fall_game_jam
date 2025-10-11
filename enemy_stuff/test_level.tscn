@@ -1,22 +1,21 @@
-[gd_scene load_steps=6 format=3 uid="uid://cm8kx82dvixvd"]
+[gd_scene load_steps=5 format=3 uid="uid://cm8kx82dvixvd"]
 
-[ext_resource type="PackedScene" uid="uid://doocxkocogvpq" path="res://enemy_stuff/Enemy.tscn" id="1_mcctq"]
 [ext_resource type="PackedScene" uid="uid://cfxuvnrbowey6" path="res://player.tscn" id="1_nxvth"]
+[ext_resource type="PackedScene" uid="uid://b5rwhddtt3sq" path="res://Rocky_ignore/ghost.tscn" id="1_rw8n8"]
 [ext_resource type="Texture2D" uid="uid://bdfeogjiyw8yu" path="res://icon.svg" id="2_17u50"]
-[ext_resource type="PackedScene" uid="uid://bap0cqqiho7lr" path="res://enemy_stuff/Spawner.tscn" id="3_17u50"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ecaj0"]
 size = Vector2(127.11111, 123)
 
 [node name="TestLevel" type="Node2D"]
 
+[node name="Enemy2" parent="." instance=ExtResource("1_rw8n8")]
+position = Vector2(215, 231)
+
 [node name="Player" parent="." instance=ExtResource("1_nxvth")]
 position = Vector2(737, 462)
-JUMP_VELOCITY = -400.0
-
-[node name="Enemy" parent="." instance=ExtResource("1_mcctq")]
-position = Vector2(52, 357)
-scale = Vector2(3, 3)
+JUMP_VELOCITY = -1000.0
+tnt_num = 1
 
 [node name="Floor" type="StaticBody2D" parent="."]
 position = Vector2(802, 567)
@@ -28,8 +27,3 @@ texture = ExtResource("2_17u50")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
 position = Vector2(-0.17991412, -0.81012654)
 shape = SubResource("RectangleShape2D_ecaj0")
-
-[node name="Spawner" parent="." instance=ExtResource("3_17u50")]
-position = Vector2(3, 399)
-limit = 15
-spawn_target = "res://enemy_stuff/Enemy.tscn"
