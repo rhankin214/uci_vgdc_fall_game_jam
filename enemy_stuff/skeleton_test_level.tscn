@@ -13,6 +13,7 @@ size = Vector2(127.11111, 123)
 
 [node name="Player" parent="." instance=ExtResource("5_dvvr7")]
 position = Vector2(730, 487)
+tnt_num = 99
 
 [node name="Enemy" parent="." instance=ExtResource("2_dvvr7")]
 position = Vector2(52, 357)
@@ -38,4 +39,3 @@ spawn_target = "res://enemy_stuff/Skeleton.tscn"
 
 [node name="Enemy2" parent="." instance=ExtResource("6_wn7n3")]
 position = Vector2(1540, 383)
-chase = false
