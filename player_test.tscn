@@ -1,10 +1,13 @@
-[gd_scene load_steps=4 format=3 uid="uid://dg30fs5kg70d5"]
+[gd_scene load_steps=5 format=3 uid="uid://dg30fs5kg70d5"]
 
 [ext_resource type="Texture2D" uid="uid://bdfeogjiyw8yu" path="res://icon.svg" id="1_e0b2u"]
 [ext_resource type="PackedScene" uid="uid://cfxuvnrbowey6" path="res://player.tscn" id="2_mnirw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_psp7o"]
 size = Vector2(1863.9585, 13.293679)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e0b2u"]
+size = Vector2(126, 110)
 
 [node name="player_test" type="Node2D"]
 
@@ -24,4 +27,9 @@ shape = SubResource("RectangleShape2D_psp7o")
 
 [node name="Player" parent="." instance=ExtResource("2_mnirw")]
 position = Vector2(0, -13)
-JUMP_VELOCITY = -400.0
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(412, -195)
+shape = SubResource("RectangleShape2D_e0b2u")

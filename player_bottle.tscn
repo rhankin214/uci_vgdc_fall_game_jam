@@ -32,6 +32,8 @@ one_shot = true
 autostart = true
 
 [node name="destroy_area" type="Area2D" parent="."]
+collision_layer = 9
+collision_mask = 9
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="destroy_area"]
 position = Vector2(0, -18)
@@ -45,7 +47,7 @@ shape = SubResource("CircleShape2D_lusd6")
 disabled = true
 
 [node name="AOE Timer" type="Timer" parent="."]
-wait_time = 5.0
+wait_time = 2.0
 one_shot = true
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

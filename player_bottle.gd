@@ -1,12 +1,14 @@
 extends CharacterBody2D
 var pos
 var direction
+var player_speed = 0
 @export var speed = 460
 
 func _ready() -> void:
 	global_position = pos
 	global_position.y -= 10
 	velocity = direction * speed
+	velocity.x += player_speed
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -19,7 +21,9 @@ func _on_timer_timeout() -> void:
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if not body.is_in_group("player"):
-		$area_of_effect/CollisionShape2D.disabled = false
+		set_physics_process(false)
+		$Sprite2D.hide()
+		$area_of_effect/CollisionShape2D.set_deferred("disabled", false)
 		$"AOE Timer".start()
 
 

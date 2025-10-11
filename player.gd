@@ -10,7 +10,7 @@ var direction
 var SPEED
 
 func _ready() -> void:
-	SPEED= DEFAULT_SPEED
+	SPEED = DEFAULT_SPEED
 	
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -61,6 +61,7 @@ func _input(_event: InputEvent) -> void:
 func throw():
 	var Projectile = generic_bottle.instantiate()
 	Projectile.pos = global_position
+	Projectile.player_speed = velocity.x
 	Projectile.direction = Vector2(1 * sign(transform.x.x), -1)
 	get_parent().add_child(Projectile)
 
