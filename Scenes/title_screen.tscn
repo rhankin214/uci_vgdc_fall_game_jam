@@ -1,0 +1,130 @@
+[gd_scene load_steps=3 format=3 uid="uid://mdsv8rknwgdw"]
+
+[ext_resource type="Script" uid="uid://ctrrs0g3o2i60" path="res://scripts/title_screen.gd" id="1_klylv"]
+
+[sub_resource type="Theme" id="Theme_p3fck"]
+
+[node name="GameUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_klylv")
+
+[node name="TitleScreen" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="TitleScreen"]
+custom_minimum_size = Vector2(500, 250)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -282.5
+offset_top = 100.0
+offset_right = 282.5
+offset_bottom = 350.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 80
+text = "PRONOUNCED
+DEAD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Start Button" type="Button" parent="TitleScreen"]
+custom_minimum_size = Vector2(200, 75)
+offset_left = 366.0
+offset_top = 400.0
+offset_right = 566.0
+offset_bottom = 475.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme = SubResource("Theme_p3fck")
+text = "Start"
+
+[node name="QuitButton" type="Button" parent="TitleScreen"]
+custom_minimum_size = Vector2(200, 75)
+offset_left = 476.0
+offset_top = 490.0
+offset_right = 676.0
+offset_bottom = 565.0
+theme = SubResource("Theme_p3fck")
+text = "Quit"
+
+[node name="ControlsButton" type="Button" parent="TitleScreen"]
+custom_minimum_size = Vector2(200, 75)
+offset_left = 586.0
+offset_top = 400.0
+offset_right = 786.0
+offset_bottom = 475.0
+theme = SubResource("Theme_p3fck")
+text = "Controls"
+
+[node name="ControlMenu" type="CanvasLayer" parent="TitleScreen"]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="TitleScreen/ControlMenu"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 331.0
+offset_top = 39.0
+offset_right = -331.0
+offset_bottom = -39.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="TitleScreen/ControlMenu/ColorRect"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="DeathScreen" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="Label" type="Label" parent="DeathScreen"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -188.5
+offset_top = 170.0
+offset_right = 188.5
+offset_bottom = 280.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 80
+text = "YOU DIED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RetryButton" type="Button" parent="DeathScreen"]
+custom_minimum_size = Vector2(200, 75)
+offset_left = 476.0
+offset_top = 400.0
+offset_right = 676.0
+offset_bottom = 475.0
+theme = SubResource("Theme_p3fck")
+text = "Retry"
+
+[node name="MainMenuButton" type="Button" parent="DeathScreen"]
+custom_minimum_size = Vector2(200, 75)
+offset_left = 476.0
+offset_top = 490.0
+offset_right = 676.0
+offset_bottom = 565.0
+theme = SubResource("Theme_p3fck")
+text = "Main Menu"
+
+[connection signal="pressed" from="TitleScreen/Start Button" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="TitleScreen/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="TitleScreen/ControlsButton" to="." method="_on_controls_button_pressed"]
+[connection signal="pressed" from="TitleScreen/ControlMenu/ColorRect/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="DeathScreen/RetryButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="DeathScreen/RetryButton" to="." method="_on_retry_button_pressed"]
+[connection signal="pressed" from="DeathScreen/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
