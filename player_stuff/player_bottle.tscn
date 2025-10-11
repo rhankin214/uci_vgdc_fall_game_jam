@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://bo7npepoy3u1o"]
+[gd_scene load_steps=7 format=3 uid="uid://bo7npepoy3u1o"]
 
-[ext_resource type="Script" uid="uid://0ckyic7ytgn6" path="res://player_bottle.gd" id="1_aypcp"]
-[ext_resource type="Texture2D" uid="uid://bdfeogjiyw8yu" path="res://icon.svg" id="1_dwh8p"]
+[ext_resource type="Script" uid="uid://0ckyic7ytgn6" path="res://player_stuff/player_bottle.gd" id="1_alusq"]
+[ext_resource type="Texture2D" uid="uid://bdfeogjiyw8yu" path="res://icon.svg" id="2_eynxe"]
+[ext_resource type="PackedScene" uid="uid://b7bq20q8apyax" path="res://player_stuff/bottle_explosion.tscn" id="3_gdb0p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aypcp"]
 size = Vector2(34, 36)
@@ -15,12 +16,12 @@ radius = 61.0
 [node name="player_bottle" type="CharacterBody2D"]
 collision_layer = 2
 collision_mask = 0
-script = ExtResource("1_aypcp")
+script = ExtResource("1_alusq")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(0, -18)
 scale = Vector2(0.27734375, 0.27734375)
-texture = ExtResource("1_dwh8p")
+texture = ExtResource("2_eynxe")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -18)
@@ -48,6 +49,11 @@ disabled = true
 
 [node name="AOE Timer" type="Timer" parent="."]
 wait_time = 2.0
+one_shot = true
+
+[node name="bottle_explosion" parent="." instance=ExtResource("3_gdb0p")]
+position = Vector2(0, -17)
+emitting = false
 one_shot = true
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
