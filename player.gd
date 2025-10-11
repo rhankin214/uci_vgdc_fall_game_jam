@@ -1,9 +1,10 @@
 extends CharacterBody2D
 @export var generic_bottle: PackedScene
-
 @export var SPEED = 400.0
 @export var JUMP_VELOCITY = -400.0
 
+var auto_run = false
+var direction
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -16,7 +17,11 @@ func _physics_process(delta: float) -> void:
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("move_left", "move_right")
+	if not auto_run:
+		direction = Input.get_axis("move_left", "move_right")
+	else:
+		direction = 1
+		
 	if direction:
 		velocity.x = direction * SPEED
 	else:
@@ -29,10 +34,15 @@ func _physics_process(delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("bottle_throw"):
+		$AnimationPlayer.play("throw")
 		throw()
 	
 	if Input.is_action_just_pressed("attack"):
-		print("attacked")
+		$AnimationPlayer.play("attack")
+	
+	if Input.is_action_just_pressed("auto_run"):
+		auto_run = !auto_run
+		
 
 
 func throw():

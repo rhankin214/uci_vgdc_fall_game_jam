@@ -1,7 +1,6 @@
 extends CharacterBody2D
 var pos
 var direction
-var type = ""
 @export var speed = 460
 
 func _ready() -> void:
@@ -25,7 +24,4 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 
 func _on_area_of_effect_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemy"):
-		if type == "tnt":
 			body.hit()
-		if type == "slow":
-			body.slow()

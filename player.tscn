@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://cfxuvnrbowey6"]
+[gd_scene load_steps=11 format=3 uid="uid://cfxuvnrbowey6"]
 
 [ext_resource type="Script" uid="uid://ciejqmpjydy36" path="res://player.gd" id="1_onrkg"]
 [ext_resource type="PackedScene" uid="uid://bo7npepoy3u1o" path="res://player_bottle.tscn" id="2_hqtel"]
@@ -79,11 +79,15 @@ tracks/0/keys = {
 "values": [Color(0.94509804, 0, 0, 1), Color(1, 1, 1, 1)]
 }
 
+[sub_resource type="Animation" id="Animation_sweqy"]
+resource_name = "throw"
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_hqtel"]
 _data = {
 &"RESET": SubResource("Animation_i3pqv"),
 &"attack": SubResource("Animation_onrkg"),
-&"death": SubResource("Animation_hqtel")
+&"death": SubResource("Animation_hqtel"),
+&"throw": SubResource("Animation_sweqy")
 }
 
 [node name="Player" type="CharacterBody2D" groups=["player"]]
