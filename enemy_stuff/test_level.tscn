@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://cm8kx82dvixvd"]
 
 [ext_resource type="PackedScene" uid="uid://cfxuvnrbowey6" path="res://player.tscn" id="1_nxvth"]
-[ext_resource type="PackedScene" uid="uid://b5rwhddtt3sq" path="res://Rocky_ignore/ghost.tscn" id="1_rw8n8"]
+[ext_resource type="PackedScene" uid="uid://b5rwhddtt3sq" path="res://enemy_stuff/ghost.tscn" id="1_rw8n8"]
 [ext_resource type="Texture2D" uid="uid://bdfeogjiyw8yu" path="res://icon.svg" id="2_17u50"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ecaj0"]

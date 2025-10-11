@@ -1,8 +1,10 @@
 extends CharacterBody2D
+@export var explosion: PackedScene
+
 var pos
 var direction
 var player_speed = 0
-@export var speed = 460
+@export var speed = 500
 
 func _ready() -> void:
 	global_position = pos
@@ -25,6 +27,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		$Sprite2D.hide()
 		$area_of_effect/CollisionShape2D.set_deferred("disabled", false)
 		$"AOE Timer".start()
+		$bottle_explosion.emitting = true
 
 
 func _on_area_of_effect_body_entered(body: Node2D) -> void:

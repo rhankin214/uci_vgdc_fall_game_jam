@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://dg30fs5kg70d5"]
 
 [ext_resource type="Texture2D" uid="uid://bdfeogjiyw8yu" path="res://icon.svg" id="1_e0b2u"]
-[ext_resource type="PackedScene" uid="uid://cfxuvnrbowey6" path="res://player.tscn" id="2_mnirw"]
+[ext_resource type="PackedScene" uid="uid://cfxuvnrbowey6" path="res://player_stuff/player.tscn" id="2_mnirw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_psp7o"]
 size = Vector2(1863.9585, 13.293679)
