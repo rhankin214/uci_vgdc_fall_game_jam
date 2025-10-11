@@ -31,5 +31,5 @@ position = Vector2(0, -13)
 [node name="StaticBody2D2" type="StaticBody2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
-position = Vector2(412, -195)
+position = Vector2(420, -289)
 shape = SubResource("RectangleShape2D_e0b2u")
