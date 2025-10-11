@@ -1,8 +1,8 @@
 extends CharacterBody2D
 @export var generic_bottle: PackedScene
 
-const SPEED = 400.0
-const JUMP_VELOCITY = -400.0
+@export var SPEED = 400.0
+@export var JUMP_VELOCITY = -400.0
 
 
 func _physics_process(delta: float) -> void:
@@ -22,6 +22,9 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
+	if velocity.x != 0:
+		transform.x.x = sign(velocity.x) * abs(transform.x.x)
+		
 	move_and_slide()
 
 func _input(event: InputEvent) -> void:
@@ -35,7 +38,7 @@ func _input(event: InputEvent) -> void:
 func throw():
 	var Projectile = generic_bottle.instantiate()
 	Projectile.pos = global_position
-	Projectile.direction = Vector2(1, -1)
+	Projectile.direction = Vector2(1 * sign(transform.x.x), -1)
 	get_parent().add_child(Projectile)
 
 func _on_area_2d_body_entered(body: Node2D) -> void:

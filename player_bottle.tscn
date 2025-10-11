@@ -1,13 +1,20 @@
-[gd_scene load_steps=4 format=3 uid="uid://bo7npepoy3u1o"]
+[gd_scene load_steps=6 format=3 uid="uid://bo7npepoy3u1o"]
 
 [ext_resource type="Script" uid="uid://0ckyic7ytgn6" path="res://player_bottle.gd" id="1_aypcp"]
 [ext_resource type="Texture2D" uid="uid://bdfeogjiyw8yu" path="res://icon.svg" id="1_dwh8p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aypcp"]
+size = Vector2(34, 36)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_aypcp"]
+radius = 25.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lusd6"]
+radius = 61.0
 
 [node name="player_bottle" type="CharacterBody2D"]
 collision_layer = 2
-collision_mask = 2
+collision_mask = 0
 script = ExtResource("1_aypcp")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
@@ -16,7 +23,7 @@ scale = Vector2(0.27734375, 0.27734375)
 texture = ExtResource("1_dwh8p")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -10)
+position = Vector2(0, -18)
 shape = SubResource("RectangleShape2D_aypcp")
 
 [node name="Timer" type="Timer" parent="."]
@@ -24,4 +31,18 @@ wait_time = 5.0
 one_shot = true
 autostart = true
 
+[node name="destroy_area" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="destroy_area"]
+position = Vector2(0, -18)
+shape = SubResource("CircleShape2D_aypcp")
+
+[node name="area_of_effect" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="area_of_effect"]
+position = Vector2(0, -18)
+shape = SubResource("CircleShape2D_lusd6")
+
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="body_entered" from="destroy_area" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="area_of_effect" to="." method="_on_area_of_effect_body_entered"]
