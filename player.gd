@@ -1,11 +1,15 @@
 extends CharacterBody2D
 @export var generic_bottle: PackedScene
-@export var SPEED = 400.0
+@export var DEFAULT_SPEED = 400.0
 @export var JUMP_VELOCITY = -400.0
 
 var auto_run = false
 var direction
+var SPEED
 
+func _ready() -> void:
+	SPEED= DEFAULT_SPEED
+	
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
@@ -32,7 +36,7 @@ func _physics_process(delta: float) -> void:
 		
 	move_and_slide()
 
-func _input(event: InputEvent) -> void:
+func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("bottle_throw"):
 		$AnimationPlayer.play("throw")
 		throw()
@@ -42,6 +46,10 @@ func _input(event: InputEvent) -> void:
 	
 	if Input.is_action_just_pressed("auto_run"):
 		auto_run = !auto_run
+	
+	if Input.is_action_just_pressed("speed_boost"):
+		SPEED *= 1.8
+		$speed_timer.start()
 		
 
 
@@ -53,3 +61,7 @@ func throw():
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	body.hit()
+
+
+func _on_speed_timer_timeout() -> void:
+	SPEED = DEFAULT_SPEED
