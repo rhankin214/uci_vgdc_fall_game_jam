@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://b5rwhddtt3sq"]
+
+[ext_resource type="PackedScene" uid="uid://doocxkocogvpq" path="res://enemy_stuff/Enemy.tscn" id="1_grhbm"]
+[ext_resource type="Texture2D" uid="uid://dkb5wej23yorq" path="res://enemy_stuff/ghost_placeholder.png" id="2_w8qxn"]
+[ext_resource type="Script" uid="uid://7k7gsbswp8g7" path="res://enemy_stuff/ghost.gd" id="2_wujrf"]
+
+[node name="Enemy" instance=ExtResource("1_grhbm")]
+script = ExtResource("2_wujrf")
+swoop_velocity = Vector2(200, 300)
+num_frames = 4
+walk_speed = 100.0
+
+[node name="area" parent="." index="0"]
+position = Vector2(1.0610412, 0.32384303)
+
+[node name="Sprite2D" parent="." index="1"]
+position = Vector2(-0.3700323, 0)
+scale = Vector2(0.94307196, 1)
+texture = ExtResource("2_w8qxn")
+hframes = 4
