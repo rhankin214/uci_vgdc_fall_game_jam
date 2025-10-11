@@ -7,3 +7,11 @@ func _on_start_button_pressed() -> void:
 func _on_quit_button_pressed() -> void:
 	get_tree().quit()
 	pass # Replace with function body.
+
+func _on_controls_button_pressed() -> void:
+	$TitleScreen/ControlMenu.visible = true
+	pass # Replace with function body.
+
+func _on_button_pressed() -> void:
+	$TitleScreen/ControlMenu.visible = false
+	pass # Replace with function body.
