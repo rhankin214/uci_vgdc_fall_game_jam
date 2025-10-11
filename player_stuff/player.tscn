@@ -175,18 +175,11 @@ JUMP_VELOCITY = -550.0
 
 [node name="Speed_particles" parent="." instance=ExtResource("4_43wku")]
 position = Vector2(10, -128)
-sub_emitter = NodePath("../Speed_particles3")
-
-[node name="Speed_particles3" parent="." instance=ExtResource("4_43wku")]
-position = Vector2(10, -125)
-sub_emitter = NodePath("../Speed_particles4")
-
-[node name="Speed_particles4" parent="." instance=ExtResource("4_43wku")]
-position = Vector2(10, -120)
+emitting = false
 
 [node name="Speed_particles2" parent="." instance=ExtResource("4_43wku")]
 position = Vector2(10, -123)
-sub_emitter = NodePath(".")
+emitting = false
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(1, -70)
