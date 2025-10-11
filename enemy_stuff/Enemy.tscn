@@ -8,6 +8,7 @@ size = Vector2(16, 53.798813)
 
 [node name="Enemy" type="CharacterBody2D"]
 scale = Vector2(3.2986484, 3.0879166)
+collision_layer = 2
 script = ExtResource("1_7a3o0")
 walk_speed = 200.0
 

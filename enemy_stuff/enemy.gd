@@ -17,14 +17,13 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-	
 	if not is_on_wall():
 		velocity.x = walk_speed
 		for i in get_slide_collision_count():
 			var collided_with = get_slide_collision(i).get_collider()
 			if(!collided_with.name.contains("Enemy") && !collided_with.name.contains("Floor")):
 				velocity.x = 0
-			
+				
 	move_and_slide()
 	
 func _process(delta: float) -> void:
