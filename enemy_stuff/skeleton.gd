@@ -8,7 +8,9 @@ var something_left:bool
 var something_right:bool
 
 @export var walk_speed: float
+@export var sprint_speed: float
 @export var lunge_speed: float
+@export var chase:bool
 
 var player_in_range:bool
 var lunging:bool
@@ -21,19 +23,28 @@ func _ready() -> void:
 	lunging = false;
 
 func _physics_process(delta: float) -> void:
+	var on_floor = is_on_floor()
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+		
 	if not is_on_wall():
-		if lunging:
-			velocity.x = lunge_speed
+		if chase:
+			if lunging:
+				velocity.x = lunge_speed
+			else:
+				velocity.x = walk_speed
 		else:
-			velocity.x = walk_speed
+			if lunging:
+				velocity.x = -lunge_speed
 		for i in get_slide_collision_count():
 			var collided_with = get_slide_collision(i).get_collider()
 			if(!collided_with.name.contains("Enemy") && !collided_with.name.contains("Floor")):
 				velocity.x = 0
 				
 	move_and_slide()
+	
+	if is_on_floor() and not on_floor:
+		lunging = false
 	
 func _process(delta: float) -> void:
 	time_elapsed += delta
