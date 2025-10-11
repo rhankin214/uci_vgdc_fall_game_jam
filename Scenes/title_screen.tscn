@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://mdsv8rknwgdw"]
 
-[ext_resource type="Script" uid="uid://ctrrs0g3o2i60" path="res://Scripts/title_screen.gd" id="1_klylv"]
+[ext_resource type="Script" uid="uid://ctrrs0g3o2i60" path="res://scripts/title_screen.gd" id="1_klylv"]
 
 [sub_resource type="Theme" id="Theme_p3fck"]
 
@@ -67,7 +67,7 @@ text = "Controls"
 visible = false
 
 [node name="ColorRect" type="ColorRect" parent="TitleScreen/ControlMenu"]
-anchors_preset = -1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 331.0
@@ -125,6 +125,6 @@ text = "Main Menu"
 [connection signal="pressed" from="TitleScreen/QuitButton" to="." method="_on_quit_button_pressed"]
 [connection signal="pressed" from="TitleScreen/ControlsButton" to="." method="_on_controls_button_pressed"]
 [connection signal="pressed" from="TitleScreen/ControlMenu/ColorRect/Button" to="." method="_on_button_pressed"]
-[connection signal="pressed" from="DeathScreen/RetryButton" to="." method="_on_retry_button_pressed"]
 [connection signal="pressed" from="DeathScreen/RetryButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="DeathScreen/RetryButton" to="." method="_on_retry_button_pressed"]
 [connection signal="pressed" from="DeathScreen/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
