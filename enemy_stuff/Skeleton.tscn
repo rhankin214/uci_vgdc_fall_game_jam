@@ -37,5 +37,8 @@ shape = SubResource("RectangleShape2D_7a3o0")
 texture = ExtResource("2_w0awl")
 hframes = 7
 
+[node name="deathTimer" type="Timer" parent="."]
+
 [connection signal="timeout" from="lungeTimer" to="." method="_on_lunge_timer_timeout"]
 [connection signal="body_entered" from="range" to="." method="_on_range_body_entered"]
+[connection signal="timeout" from="deathTimer" to="." method="_on_death_timer_timeout"]

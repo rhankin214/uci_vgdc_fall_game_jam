@@ -45,6 +45,7 @@ func _physics_process(delta: float) -> void:
 	
 	if is_on_floor() and not on_floor:
 		lunging = false
+		_enemy_death()
 	
 func _process(delta: float) -> void:
 	time_elapsed += delta
@@ -65,3 +66,10 @@ func _on_range_body_entered(body):
 func _on_lunge_timer_timeout():
 	velocity.y = -500
 	lunging = true
+
+func _enemy_death():
+	velocity.x = velocity.x/-100
+	$deathTimer.start()
+
+func _on_death_timer_timeout():
+	queue_free()
