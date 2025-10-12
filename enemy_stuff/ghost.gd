@@ -13,7 +13,8 @@ var cool_down_timer: float
 func _ready():
 	time_elapsed = 0
 	cool_down_timer = cool_down
-	sprite = $Sprite2D
+	sprite = $AnimatedSprite2D;
+	sprite.play()
 
 func _process(delta: float) -> void:
 	if(not swooping):

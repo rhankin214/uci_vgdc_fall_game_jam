@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://dweq2nhicawqk"]
+
+[ext_resource type="Script" uid="uid://cuf6xmmm57nar" path="res://enemy_stuff/ranged.gd" id="1_s7bn4"]
+[ext_resource type="Texture2D" uid="uid://7vs02aanxm1a" path="res://enemy_stuff/Zombie_placeholder.png" id="2_5yd66"]
+[ext_resource type="PackedScene" uid="uid://r32k8x53gnfq" path="res://enemy_stuff/enemy_projectile.tscn" id="2_apuyl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7a3o0"]
+size = Vector2(26.980747, 53.798813)
+
+[node name="Enemy" type="CharacterBody2D" groups=["enemy"]]
+scale = Vector2(3.2986484, 3.0879166)
+collision_layer = 2
+script = ExtResource("1_s7bn4")
+enemy_projectile = ExtResource("2_apuyl")
+
+[node name="throwTimer" type="Timer" parent="."]
+autostart = true
+
+[node name="area" type="CollisionShape2D" parent="."]
+position = Vector2(-0.30315447, 0.323843)
+shape = SubResource("RectangleShape2D_7a3o0")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(-1, 1)
+texture = ExtResource("2_5yd66")
+hframes = 7
+
+[connection signal="timeout" from="throwTimer" to="." method="_on_throw_timer_timeout"]

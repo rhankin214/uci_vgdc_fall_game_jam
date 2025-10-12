@@ -18,6 +18,10 @@ var acceleration: = 100
 var attacking = false
 var throwing = false
 
+var audioPlayers = {
+	"whoosh": $AudioPlayers/Whoosh
+}
+
 func _ready() -> void:
 	$coyote_timer.wait_time = coyote_frames / 60.0
 	SPEED = DEFAULT_SPEED
@@ -62,6 +66,7 @@ func _physics_process(delta: float) -> void:
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("bottle_throw"):
 		if tnt_num > 0:
+			$AudioPlayers/Whoosh.play()
 			tnt_num -= 1
 			throwing = true
 			current_state = State.THROW
@@ -153,7 +158,7 @@ func update_animations():
 		State.LANDING: $AnimationPlayer.play("Landing")
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	if body.name == "Enemy":
+	if "Enemy" in body.name:
 		body._enemy_death()
 
 func _on_speed_timer_timeout() -> void:
