@@ -1,6 +1,16 @@
-[gd_scene load_steps=2 format=3 uid="uid://bap0cqqiho7lr"]
+[gd_scene load_steps=3 format=3 uid="uid://bap0cqqiho7lr"]
 
 [ext_resource type="Script" uid="uid://c0auy0s3tomo6" path="res://enemy_stuff/spawner.gd" id="1_vvjhm"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_f887b"]
+radius = 289.1401
+
 [node name="Spawner" type="Node2D"]
 script = ExtResource("1_vvjhm")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_f887b")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
