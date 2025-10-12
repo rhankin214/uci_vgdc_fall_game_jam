@@ -3,7 +3,7 @@ extends Node2D
 @export var level_length: float # the highest x value we expect the player to go to
 @export var sprites: Array[CompressedTexture2D] # sprites for each layer
 @export var max_offsets: Array[float] # how far each sprite can move without looking weird
-@export var player: CharacterBody2D # player
+var player: CharacterBody2D # player
 
 var layers: Array[Sprite2D]
 
@@ -16,6 +16,8 @@ func _ready() -> void:
 		move_child(layer, 0)
 		layers.push_back(layer)
 		layers[i].texture = sprites[i]
+	player = get_tree().get_nodes_in_group("player")[0];
+
 
 func _process(_delta: float) -> void:
 	# background follows the player

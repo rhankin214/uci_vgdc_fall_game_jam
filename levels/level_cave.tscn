@@ -1,0 +1,68 @@
+[gd_scene load_steps=11 format=4 uid="uid://t8se0nre77t7"]
+
+[ext_resource type="Script" uid="uid://t5m7yfvxtdbb" path="res://levels/level_parts/background.gd" id="1_avukc"]
+[ext_resource type="PackedScene" uid="uid://efwsmhnrfhhn" path="res://levels/level_parts/background.tscn" id="2_00rkb"]
+[ext_resource type="Texture2D" uid="uid://dpkulvjkt6jtr" path="res://assets/cave/dirt_tileset.png" id="2_avi6l"]
+[ext_resource type="Texture2D" uid="uid://4mvyntt3aklb" path="res://assets/cave/cave_3.png" id="3_avi6l"]
+[ext_resource type="Texture2D" uid="uid://b117pp0ofmowm" path="res://assets/cave/cave_2.png" id="4_36rrd"]
+[ext_resource type="Texture2D" uid="uid://wj45rbokbxd" path="res://assets/cave/cave_1.png" id="5_yuajj"]
+[ext_resource type="Texture2D" uid="uid://bqpxtp4xfebly" path="res://assets/cave/cave_back.png" id="6_eh74g"]
+[ext_resource type="PackedScene" uid="uid://cfxuvnrbowey6" path="res://player_stuff/player.tscn" id="7_00rkb"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_36rrd"]
+texture = ExtResource("2_avi6l")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+6:0/0 = 0
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+8:0/0 = 0
+8:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+8:1/0 = 0
+8:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+8:2/0 = 0
+8:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+
+[sub_resource type="TileSet" id="TileSet_avi6l"]
+tile_size = Vector2i(128, 128)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_36rrd")
+
+[node name="LevelCave" type="Node2D"]
+script = ExtResource("1_avukc")
+
+[node name="Background" parent="." instance=ExtResource("2_00rkb")]
+position = Vector2(70, 449)
+scale = Vector2(1.1, 1.1)
+level_length = 7500.0
+sprites = Array[CompressedTexture2D]([ExtResource("3_avi6l"), ExtResource("4_36rrd"), ExtResource("5_yuajj"), ExtResource("6_eh74g")])
+max_offsets = Array[float]([100.0, 75.0, 50.0, 25.0])
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+position = Vector2(594, 429)
+scale = Vector2(1.1, 1.1)
+tile_map_data = PackedByteArray("AAD+/wAAAAABAAAAAAD//wAAAAABAAAAAAD9/wAAAAABAAAAAAAAAAAAAAABAAAAAAABAAAAAAACAAAAAAACAAAAAAACAAAAAAD8/wAAAAAAAAAAAAD8/wEAAAAAAAEAAAACAAEAAAACAAEAAAD9/wEAAAABAAEAAAD+/wEAAAABAAEAAAD//wEAAAABAAEAAAAAAAEAAAABAAEAAAABAAEAAAABAAEAAAD8/wIAAAAAAAIAAAACAAIAAAACAAIAAAD9/wIAAAABAAIAAAD+/wIAAAABAAIAAAD//wIAAAABAAIAAAAAAAIAAAABAAIAAAABAAIAAAABAAIAAAA=")
+tile_set = SubResource("TileSet_avi6l")
+
+[node name="Player" parent="." instance=ExtResource("7_00rkb")]
+position = Vector2(573, 369)
