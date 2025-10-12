@@ -248,42 +248,39 @@ R    :    Drink Speed Bottle"
 [node name="InformationMenu" type="CanvasLayer" parent="."]
 visible = false
 
-[node name="ColorRect" type="ColorRect" parent="InformationMenu"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 331.0
-offset_top = 39.0
-offset_right = -331.0
-offset_bottom = -39.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Sprite2D" type="Sprite2D" parent="InformationMenu"]
+position = Vector2(577, 328)
+scale = Vector2(0.88503087, 1.141493)
+texture = ExtResource("5_55kwv")
 
-[node name="Button" type="Button" parent="InformationMenu/ColorRect"]
-layout_mode = 1
+[node name="Button" type="Button" parent="InformationMenu/Sprite2D"]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -40.0
-offset_bottom = 40.0
+offset_left = -1001.095
+offset_top = -180.46541
+offset_right = -961.095
+offset_bottom = -140.46541
 grow_horizontal = 0
 
-[node name="Label" type="Label" parent="InformationMenu/ColorRect"]
+[node name="Label" type="Label" parent="InformationMenu/Sprite2D"]
 modulate = Color(0, 0, 0, 1)
-layout_mode = 0
-offset_right = 490.0
-offset_bottom = 570.0
+offset_left = -223.72101
+offset_top = -166.44867
+offset_right = 266.279
+offset_bottom = 403.55133
 theme_override_font_sizes/font_size = 40
 text = "Information
 "
 horizontal_alignment = 1
 
-[node name="Label2" type="Label" parent="InformationMenu/ColorRect"]
+[node name="Label2" type="Label" parent="InformationMenu/Sprite2D"]
 modulate = Color(0, 0, 0, 1)
-layout_mode = 0
-offset_right = 490.0
-offset_bottom = 570.0
-theme_override_font_sizes/font_size = 20
+offset_left = -131.06888
+offset_top = -193.6061
+offset_right = 358.93112
+offset_bottom = 330.39392
+theme_override_font_sizes/font_size = 16
 text = "
 
 
@@ -298,7 +295,15 @@ Anthony Melgar
 David Smith
 Kai Loera
 Kayla Lee
-Lucas Lek
+"
+
+[node name="Label3" type="Label" parent="InformationMenu/Sprite2D"]
+offset_left = 30.507408
+offset_top = 70.9597
+offset_right = 178.52487
+offset_bottom = 192.73006
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Lucas Lek
 Quin Lebovic
 Rocky Hankin"
 
@@ -310,4 +315,4 @@ Rocky Hankin"
 [connection signal="pressed" from="DeathMenu/RetryButton" to="." method="_on_retry_button_pressed"]
 [connection signal="pressed" from="WinMenu/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
 [connection signal="pressed" from="ControlMenu/Sprite2D/Button" to="." method="_on_button_pressed"]
-[connection signal="pressed" from="InformationMenu/ColorRect/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="InformationMenu/Sprite2D/Button" to="." method="_on_button_pressed"]
