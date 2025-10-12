@@ -217,8 +217,9 @@ text = "
 A / Left Arrow    :    Left
 D / Right Arrrow    :    Right
 W / Space / Up Arrow    :    Jump
+Shift    :    Auto-run
 E    :    Throw Explosive Bottle
-Q    :    Drink Speed Bottle"
+R    :    Drink Speed Bottle"
 
 [node name="InformationMenu" type="CanvasLayer" parent="."]
 visible = false

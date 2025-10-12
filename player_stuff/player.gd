@@ -39,6 +39,13 @@ func _physics_process(delta: float) -> void:
 		current_state = State.JUMP
 		$Jump_buffer.stop()
 		
+	if (Input.is_action_just_pressed("pause")):
+		var menu = get_tree().current_scene.get_node("PauseMenu")
+		if menu.visible == true:
+			menu.visible = false
+		else:
+			menu.visible = true
+		
 	if not auto_run:
 		direction = Input.get_axis("move_left", "move_right")
 	else:
