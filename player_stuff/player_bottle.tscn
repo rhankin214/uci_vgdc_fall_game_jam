@@ -41,8 +41,8 @@ position = Vector2(0, -18)
 shape = SubResource("CircleShape2D_aypcp")
 
 [node name="area_of_effect" type="Area2D" parent="."]
-collision_layer = 4
-collision_mask = 4
+collision_layer = 6
+collision_mask = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="area_of_effect"]
 position = Vector2(0, -18)
