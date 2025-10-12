@@ -1,6 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://mdsv8rknwgdw"]
+[gd_scene load_steps=7 format=3 uid="uid://mdsv8rknwgdw"]
 
-[ext_resource type="Script" uid="uid://ctrrs0g3o2i60" path="res://scripts/title_screen.gd" id="1_fgkus"]
+[ext_resource type="FontFile" uid="uid://xb2gvg2nmrfr" path="res://assets/fonts/silian-calligraphy-light-personal-regular.otf" id="1_4gxqj"]
+[ext_resource type="Script" uid="uid://ctrrs0g3o2i60" path="res://Scripts/title_screen.gd" id="1_fgkus"]
+[ext_resource type="Texture2D" uid="uid://d1vci4i6adxgi" path="res://assets/Title_Image.png" id="2_p3fck"]
+[ext_resource type="FontFile" uid="uid://bgafsvqcrekxk" path="res://assets/fonts/lackluster-demo.ttf" id="3_twnyg"]
 
 [sub_resource type="Theme" id="Theme_p3fck"]
 
@@ -31,6 +34,7 @@ offset_right = 282.5
 offset_bottom = 350.0
 grow_horizontal = 2
 size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("1_4gxqj")
 theme_override_font_sizes/font_size = 80
 text = "PRONOUNCED
 DEAD"
@@ -46,6 +50,7 @@ offset_bottom = 475.0
 size_flags_horizontal = 0
 size_flags_vertical = 0
 theme = SubResource("Theme_p3fck")
+theme_override_fonts/font = ExtResource("1_4gxqj")
 text = "Start"
 
 [node name="Information" type="Button" parent="TitleScreen"]
@@ -57,6 +62,7 @@ offset_bottom = 565.0
 size_flags_horizontal = 0
 size_flags_vertical = 0
 theme = SubResource("Theme_p3fck")
+theme_override_fonts/font = ExtResource("1_4gxqj")
 text = "Information"
 
 [node name="QuitButton" type="Button" parent="TitleScreen"]
@@ -66,6 +72,7 @@ offset_top = 490.0
 offset_right = 786.0
 offset_bottom = 565.0
 theme = SubResource("Theme_p3fck")
+theme_override_fonts/font = ExtResource("1_4gxqj")
 text = "Quit"
 
 [node name="ControlsButton" type="Button" parent="TitleScreen"]
@@ -75,6 +82,7 @@ offset_top = 400.0
 offset_right = 786.0
 offset_bottom = 475.0
 theme = SubResource("Theme_p3fck")
+theme_override_fonts/font = ExtResource("1_4gxqj")
 text = "Controls"
 
 [node name="PauseMenu" type="CanvasLayer" parent="."]
@@ -90,6 +98,7 @@ offset_top = 170.0
 offset_right = 188.5
 offset_bottom = 280.0
 grow_horizontal = 2
+theme_override_fonts/font = ExtResource("3_twnyg")
 theme_override_font_sizes/font_size = 80
 text = "PAUSED"
 horizontal_alignment = 1
@@ -102,6 +111,7 @@ offset_top = 490.0
 offset_right = 676.0
 offset_bottom = 565.0
 theme = SubResource("Theme_4gxqj")
+theme_override_fonts/font = ExtResource("3_twnyg")
 text = "Main Menu"
 
 [node name="RetryButton" type="Button" parent="PauseMenu"]
@@ -111,6 +121,7 @@ offset_top = 400.0
 offset_right = 676.0
 offset_bottom = 475.0
 theme = SubResource("Theme_4gxqj")
+theme_override_fonts/font = ExtResource("3_twnyg")
 text = "Retry"
 
 [node name="DeathMenu" type="CanvasLayer" parent="."]
@@ -125,6 +136,7 @@ offset_top = 170.0
 offset_right = 188.5
 offset_bottom = 280.0
 grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_4gxqj")
 theme_override_font_sizes/font_size = 80
 text = "YOU DIED"
 horizontal_alignment = 1
@@ -137,6 +149,7 @@ offset_top = 490.0
 offset_right = 676.0
 offset_bottom = 565.0
 theme = SubResource("Theme_p3fck")
+theme_override_fonts/font = ExtResource("3_twnyg")
 text = "Main Menu"
 
 [node name="RetryButton" type="Button" parent="DeathMenu"]
@@ -146,6 +159,7 @@ offset_top = 400.0
 offset_right = 676.0
 offset_bottom = 475.0
 theme = SubResource("Theme_p3fck")
+theme_override_fonts/font = ExtResource("3_twnyg")
 text = "Retry"
 
 [node name="WinMenu" type="CanvasLayer" parent="."]
@@ -160,6 +174,7 @@ offset_top = 50.0
 offset_right = 468.5
 offset_bottom = 499.0
 grow_horizontal = 2
+theme_override_fonts/font = ExtResource("3_twnyg")
 theme_override_font_sizes/font_size = 80
 text = "CONGRATS
 You have escaped death
@@ -175,6 +190,7 @@ offset_top = 520.0
 offset_right = 676.0
 offset_bottom = 595.0
 theme = SubResource("Theme_p3fck")
+theme_override_fonts/font = ExtResource("3_twnyg")
 text = "Main Menu"
 
 [node name="ControlMenu" type="CanvasLayer" parent="."]
@@ -222,6 +238,7 @@ A / Left Arrow    :    Left
 D / Right Arrrow    :    Right
 W / Space / Up Arrow    :    Jump
 Shift    :    Auto-run
+F    :    Attack
 E    :    Throw Explosive Bottle
 R    :    Drink Speed Bottle"
 
@@ -281,6 +298,11 @@ Kayla Lee
 Lucas Lek
 Quin Lebovic
 Rocky Hankin"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(574, 323)
+scale = Vector2(0.8919753, 1.1423612)
+texture = ExtResource("2_p3fck")
 
 [connection signal="pressed" from="TitleScreen/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="TitleScreen/Information" to="." method="_on_information_pressed"]
