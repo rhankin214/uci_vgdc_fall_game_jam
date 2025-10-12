@@ -89,3 +89,7 @@ chase = false
 [node name="Enemy5" parent="." instance=ExtResource("9_36rrd")]
 position = Vector2(8517, -1380)
 chase = false
+
+[node name="Enemy6" parent="." instance=ExtResource("9_36rrd")]
+position = Vector2(10130, -936)
+chase = false
