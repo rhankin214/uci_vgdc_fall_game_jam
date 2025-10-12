@@ -18,7 +18,6 @@ func _ready() -> void:
 	player_in_range = false;
 	lunging = false;
 	player = get_tree().current_scene.get_node("Player")
-	print(player)
 
 func _physics_process(delta: float) -> void:
 	var on_floor = is_on_floor()
@@ -32,6 +31,7 @@ func _physics_process(delta: float) -> void:
 			else:
 				if is_on_floor():
 					velocity.x = walk_speed * -lungeDir
+					
 			
 			if (not $RightDownRaycast.is_colliding() or not $LeftDownRaycast.is_colliding()) and is_on_floor() and not jump_cooldown:
 				velocity.y = -500
@@ -45,10 +45,7 @@ func _physics_process(delta: float) -> void:
 				jump_cooldown = true
 				$jumpCooldownTimer.start()
 			
-			if player.position.x < position.x:
-				lungeDir = 1
-			else:
-				lungeDir = -1
+			
 		else:
 			if lunging:
 				velocity.x = -lunge_speed * lungeDir
@@ -73,14 +70,14 @@ func _on_lunge_timer_timeout():
 
 func _on_range_right_body_entered(body):
 	if body.name == "Player" and is_on_floor():
-		#lungeDir = -1
+		lungeDir = -1
 		player_in_range = true;
 		$lungeTimer.start()
 
 
 func _on_range_left_body_entered(body):
 	if body.name == "Player" and is_on_floor():
-		#lungeDir = 1
+		lungeDir = 1
 		player_in_range = true
 		$lungeTimer.start()
 
