@@ -1,5 +1,6 @@
-[gd_scene load_steps=5 format=3 uid="uid://mdsv8rknwgdw"]
+[gd_scene load_steps=6 format=3 uid="uid://mdsv8rknwgdw"]
 
+[ext_resource type="FontFile" uid="uid://xb2gvg2nmrfr" path="res://assets/fonts/silian-calligraphy-light-personal-regular.otf" id="1_4gxqj"]
 [ext_resource type="Script" uid="uid://ctrrs0g3o2i60" path="res://Scripts/title_screen.gd" id="1_fgkus"]
 [ext_resource type="Texture2D" uid="uid://d1vci4i6adxgi" path="res://assets/Title_Image.png" id="2_p3fck"]
 
@@ -32,6 +33,7 @@ offset_right = 282.5
 offset_bottom = 350.0
 grow_horizontal = 2
 size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("1_4gxqj")
 theme_override_font_sizes/font_size = 80
 text = "PRONOUNCED
 DEAD"
