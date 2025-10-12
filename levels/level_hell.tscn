@@ -9,7 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://lbg8mlku2bw1" path="res://assets/hell/Hell_Background_with_layers/Back_background(4).png" id="6_x7b1y"]
 [ext_resource type="Texture2D" uid="uid://p1n5l1y0a54p" path="res://assets/hell/Hell_Background_with_layers/Background_color(5).png" id="7_a3seq"]
 [ext_resource type="PackedScene" uid="uid://cfxuvnrbowey6" path="res://player_stuff/player.tscn" id="8_j1jfi"]
-[ext_resource type="Script" uid="uid://bqo2p23hs8jc5" path="res://scripts/menu_script.gd" id="9_xsb1o"]
+[ext_resource type="Script" uid="uid://bqo2p23hs8jc5" path="res://Scripts/menu_script.gd" id="9_xsb1o"]
+[ext_resource type="PackedScene" uid="uid://dnf3m6hluus15" path="res://enemy_stuff/Skeleton.tscn" id="11_a3seq"]
 
 [sub_resource type="Theme" id="Theme_j1jfi"]
 
@@ -106,6 +107,53 @@ offset_right = 676.0
 offset_bottom = 475.0
 theme = SubResource("Theme_j1jfi")
 text = "Retry"
+
+[node name="Skeletons" type="Node2D" parent="."]
+position = Vector2(29660, -1882)
+scale = Vector2(3.2986484, 3.0879166)
+
+[node name="Enemy3" parent="Skeletons" instance=ExtResource("11_a3seq")]
+position = Vector2(-5877.256, 364.64716)
+scale = Vector2(1, 1)
+
+[node name="Enemy" parent="Skeletons" instance=ExtResource("11_a3seq")]
+position = Vector2(-7334.216, 541.78925)
+scale = Vector2(1, 1)
+
+[node name="Enemy2" parent="Skeletons" instance=ExtResource("11_a3seq")]
+position = Vector2(-6721.238, 531.4263)
+scale = Vector2(1, 1)
+
+[node name="Enemy4" parent="Skeletons" instance=ExtResource("11_a3seq")]
+position = Vector2(-5208.497, 242.55835)
+scale = Vector2(1, 1)
+
+[node name="Enemy5" parent="Skeletons" instance=ExtResource("11_a3seq")]
+position = Vector2(-4003.458, 239.64377)
+scale = Vector2(1, 1)
+
+[node name="Enemy6" parent="Skeletons" instance=ExtResource("11_a3seq")]
+position = Vector2(-3056.4033, 288.8679)
+scale = Vector2(1, 1)
+
+[node name="Enemy7" parent="Skeletons" instance=ExtResource("11_a3seq")]
+position = Vector2(-2662.3027, 248.71136)
+scale = Vector2(1, 1)
+
+[node name="Enemy8" parent="Skeletons" instance=ExtResource("11_a3seq")]
+position = Vector2(-1720.4014, 326.10983)
+scale = Vector2(1, 1)
+
+[node name="Enemy9" parent="Skeletons" instance=ExtResource("11_a3seq")]
+position = Vector2(-1044.9736, 242.55835)
+scale = Vector2(1, 1)
+
+[node name="Enemy10" parent="Skeletons" instance=ExtResource("11_a3seq")]
+position = Vector2(-475.04297, 83.55145)
+scale = Vector2(1, 1)
+
+[node name="Enemy11" parent="Skeletons" instance=ExtResource("11_a3seq")]
+scale = Vector2(1, 1)
 
 [connection signal="pressed" from="Control/DeathMenu/MainMenuButton" to="Control" method="_on_main_menu_button_pressed"]
 [connection signal="pressed" from="Control/DeathMenu/RetryButton" to="Control" method="_on_retry_button_pressed"]
