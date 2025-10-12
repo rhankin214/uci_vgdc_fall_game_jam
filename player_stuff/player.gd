@@ -117,7 +117,8 @@ func update_animations():
 		State.DOWN: $AnimationPlayer.play("Fall")
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	body.hit()
+	if body.name == "enemy":
+		body._enemy_death()
 
 
 func _on_speed_timer_timeout() -> void:
