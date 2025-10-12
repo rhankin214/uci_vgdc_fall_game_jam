@@ -1,7 +1,7 @@
 extends CharacterBody2D
 @export var generic_bottle: PackedScene
-@export var DEFAULT_SPEED = 400.0
-@export var JUMP_VELOCITY = -400.0
+@export var DEFAULT_SPEED = 500
+@export var JUMP_VELOCITY = -750.0
 @export var speed_num = 1
 @export var tnt_num = 1
 
@@ -25,9 +25,9 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if current_state == State.JUMP:
-		velocity += get_gravity() * delta
+		velocity += get_gravity() * delta * 1.1
 	else:
-		velocity += get_gravity() * delta * 1.8
+		velocity += get_gravity() * delta * 2
 
 	# Handle jump.
 	if Input.is_action_just_pressed("jump"):
