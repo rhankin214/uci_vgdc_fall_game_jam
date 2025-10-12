@@ -13,3 +13,6 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	time_elapsed += delta
+
+func _enemy_death():
+	queue_free()

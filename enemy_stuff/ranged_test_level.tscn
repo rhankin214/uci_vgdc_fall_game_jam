@@ -1,0 +1,72 @@
+[gd_scene load_steps=5 format=3 uid="uid://cb6ukyqw6ghff"]
+
+[ext_resource type="PackedScene" uid="uid://cfxuvnrbowey6" path="res://player_stuff/player.tscn" id="1_n278d"]
+[ext_resource type="Texture2D" uid="uid://bdfeogjiyw8yu" path="res://icon.svg" id="3_bdm4l"]
+[ext_resource type="PackedScene" uid="uid://dweq2nhicawqk" path="res://enemy_stuff/Ranged.tscn" id="5_wy0kp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ecaj0"]
+size = Vector2(127.11111, 123)
+
+[node name="TestLevel" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_n278d")]
+position = Vector2(730, 487)
+tnt_num = 99
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(802, 567)
+scale = Vector2(12.958267, 1.2343752)
+collision_layer = 7
+collision_mask = 7
+
+[node name="Sprite2D" type="Sprite2D" parent="Floor"]
+texture = ExtResource("3_bdm4l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+position = Vector2(-0.17991412, -0.81012654)
+shape = SubResource("RectangleShape2D_ecaj0")
+
+[node name="Floor2" type="StaticBody2D" parent="."]
+position = Vector2(2188, 399)
+scale = Vector2(12.958267, 1.2343752)
+collision_layer = 7
+collision_mask = 7
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Floor2"]
+texture = ExtResource("3_bdm4l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor2"]
+position = Vector2(-0.17991412, -0.81012654)
+shape = SubResource("RectangleShape2D_ecaj0")
+
+[node name="Floor3" type="StaticBody2D" parent="."]
+position = Vector2(2426, 245)
+scale = Vector2(12.958267, 1.2343752)
+collision_layer = 7
+collision_mask = 7
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Floor3"]
+texture = ExtResource("3_bdm4l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor3"]
+position = Vector2(-0.17991412, -0.81012654)
+shape = SubResource("RectangleShape2D_ecaj0")
+
+[node name="Enemy2" parent="." instance=ExtResource("5_wy0kp")]
+position = Vector2(1464, 242)
+throw_type = 2
+projectileHSpeed = -500.0
+projectileVSpeed = 0.0
+
+[node name="Enemy4" parent="." instance=ExtResource("5_wy0kp")]
+position = Vector2(1208, 402.00003)
+throw_type = 1
+projectileHSpeed = -500.0
+projectileVSpeed = -500.0
+
+[node name="Enemy3" parent="." instance=ExtResource("5_wy0kp")]
+position = Vector2(1682, 82)
+projectileHSpeed = -300.0
+projectileVSpeed = -600.0
