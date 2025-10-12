@@ -43,3 +43,4 @@ spawn_target = "res://enemy_stuff/zombie.tscn"
 
 [node name="Player" parent="." instance=ExtResource("4_rw8n8")]
 position = Vector2(601, 470)
+DEFAULT_SPEED = 500

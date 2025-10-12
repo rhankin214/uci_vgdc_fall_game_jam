@@ -25,3 +25,5 @@ func _process(delta: float) -> void:
 	time_elapsed += delta
 	_animate();
 	
+func _enemy_death():
+	queue_free()

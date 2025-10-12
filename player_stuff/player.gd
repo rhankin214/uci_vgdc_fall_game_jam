@@ -149,7 +149,7 @@ func update_animations():
 		State.THROW: $AnimationPlayer.play("throw")
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	if body.name == "Enemy":
+	if "Enemy" in body.name:
 		body._enemy_death()
 
 func _on_speed_timer_timeout() -> void:
