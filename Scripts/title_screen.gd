@@ -19,13 +19,13 @@ func _on_button_pressed() -> void:
 	pass # Replace with function body.
 
 func _on_main_menu_button_pressed() -> void:
-	$DeathScreen.visible = false
+	$DeathMenu.visible = false
 	$PauseMenu.visible = false
 	$TitleScreen.visible = true
 	pass # Replace with function body.
 
 func _on_retry_button_pressed() -> void:
-	$DeathScreen.visible = false
+	$DeathMenu.visible = false
 	$PauseMenu.visible = false
 	$TitleScreen.visible = false
 	get_tree().change_scene_to_file("res://player_test.tscn")
