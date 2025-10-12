@@ -5,6 +5,7 @@ extends "res://enemy_stuff/enemy.gd"
 
 var player_in_range:bool
 var lunging:bool
+var has_lunged:bool = false
 
 func _ready() -> void:
 	time_elapsed = 0;
@@ -33,8 +34,10 @@ func _physics_process(delta: float) -> void:
 				
 	move_and_slide()
 	
-	if is_on_floor() and not on_floor:
+	if is_on_floor() and not on_floor and has_lunged:
 		lunging = false
+		if !chase:
+			chase = true
 
 
 func _on_range_body_entered(body):
@@ -46,3 +49,4 @@ func _on_range_body_entered(body):
 func _on_lunge_timer_timeout():
 	velocity.y = -500
 	lunging = true
+	has_lunged = true
