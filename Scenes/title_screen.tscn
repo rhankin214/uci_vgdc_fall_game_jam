@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://mdsv8rknwgdw"]
 
-[ext_resource type="Script" uid="uid://ctrrs0g3o2i60" path="res://scripts/title_screen.gd" id="1_klylv"]
+[ext_resource type="Script" uid="uid://ctrrs0g3o2i60" path="res://Scripts/title_screen.gd" id="1_klylv"]
 
 [sub_resource type="Theme" id="Theme_p3fck"]
 
@@ -16,6 +16,7 @@ grow_vertical = 2
 script = ExtResource("1_klylv")
 
 [node name="TitleScreen" type="CanvasLayer" parent="."]
+visible = false
 
 [node name="Label" type="Label" parent="TitleScreen"]
 custom_minimum_size = Vector2(500, 250)
@@ -34,7 +35,7 @@ DEAD"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Start Button" type="Button" parent="TitleScreen"]
+[node name="StartButton" type="Button" parent="TitleScreen"]
 custom_minimum_size = Vector2(200, 75)
 offset_left = 366.0
 offset_top = 400.0
@@ -45,11 +46,22 @@ size_flags_vertical = 0
 theme = SubResource("Theme_p3fck")
 text = "Start"
 
+[node name="Information" type="Button" parent="TitleScreen"]
+custom_minimum_size = Vector2(200, 75)
+offset_left = 366.0
+offset_top = 490.0
+offset_right = 566.0
+offset_bottom = 565.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme = SubResource("Theme_p3fck")
+text = "Information"
+
 [node name="QuitButton" type="Button" parent="TitleScreen"]
 custom_minimum_size = Vector2(200, 75)
-offset_left = 476.0
+offset_left = 586.0
 offset_top = 490.0
-offset_right = 676.0
+offset_right = 786.0
 offset_bottom = 565.0
 theme = SubResource("Theme_p3fck")
 text = "Quit"
@@ -63,33 +75,10 @@ offset_bottom = 475.0
 theme = SubResource("Theme_p3fck")
 text = "Controls"
 
-[node name="ControlMenu" type="CanvasLayer" parent="TitleScreen"]
+[node name="DeathMenu" type="CanvasLayer" parent="."]
 visible = false
 
-[node name="ColorRect" type="ColorRect" parent="TitleScreen/ControlMenu"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 331.0
-offset_top = 39.0
-offset_right = -331.0
-offset_bottom = -39.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Button" type="Button" parent="TitleScreen/ControlMenu/ColorRect"]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -40.0
-offset_bottom = 40.0
-grow_horizontal = 0
-
-[node name="DeathScreen" type="CanvasLayer" parent="."]
-visible = false
-
-[node name="Label" type="Label" parent="DeathScreen"]
+[node name="Label" type="Label" parent="DeathMenu"]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -103,16 +92,7 @@ text = "YOU DIED"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="RetryButton" type="Button" parent="DeathScreen"]
-custom_minimum_size = Vector2(200, 75)
-offset_left = 476.0
-offset_top = 400.0
-offset_right = 676.0
-offset_bottom = 475.0
-theme = SubResource("Theme_p3fck")
-text = "Retry"
-
-[node name="MainMenuButton" type="Button" parent="DeathScreen"]
+[node name="MainMenuButton" type="Button" parent="DeathMenu"]
 custom_minimum_size = Vector2(200, 75)
 offset_left = 476.0
 offset_top = 490.0
@@ -121,10 +101,190 @@ offset_bottom = 565.0
 theme = SubResource("Theme_p3fck")
 text = "Main Menu"
 
-[connection signal="pressed" from="TitleScreen/Start Button" to="." method="_on_start_button_pressed"]
+[node name="RetryButton" type="Button" parent="DeathMenu"]
+custom_minimum_size = Vector2(200, 75)
+offset_left = 476.0
+offset_top = 400.0
+offset_right = 676.0
+offset_bottom = 475.0
+theme = SubResource("Theme_p3fck")
+text = "Retry"
+
+[node name="PauseMenu" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="Label" type="Label" parent="PauseMenu"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -188.5
+offset_top = 170.0
+offset_right = 188.5
+offset_bottom = 280.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 80
+text = "PAUSED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenuButton" type="Button" parent="PauseMenu"]
+custom_minimum_size = Vector2(200, 75)
+offset_left = 476.0
+offset_top = 490.0
+offset_right = 676.0
+offset_bottom = 565.0
+theme = SubResource("Theme_p3fck")
+text = "Main Menu"
+
+[node name="RetryButton" type="Button" parent="PauseMenu"]
+custom_minimum_size = Vector2(200, 75)
+offset_left = 476.0
+offset_top = 400.0
+offset_right = 676.0
+offset_bottom = 475.0
+theme = SubResource("Theme_p3fck")
+text = "Retry"
+
+[node name="WinMenu" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="WinMenu"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -468.5
+offset_top = 50.0
+offset_right = 468.5
+offset_bottom = 499.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 80
+text = "CONGRATS
+You have escaped death
+and are no longer
+PRONOUNCED DEAD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenuButton" type="Button" parent="WinMenu"]
+custom_minimum_size = Vector2(200, 75)
+offset_left = 476.0
+offset_top = 520.0
+offset_right = 676.0
+offset_bottom = 595.0
+theme = SubResource("Theme_p3fck")
+text = "Main Menu"
+
+[node name="ControlMenu" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="ControlMenu"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 331.0
+offset_top = 39.0
+offset_right = -331.0
+offset_bottom = -39.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="ControlMenu/ColorRect"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="Label" type="Label" parent="ControlMenu/ColorRect"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_right = 490.0
+offset_bottom = 570.0
+theme_override_font_sizes/font_size = 40
+text = "Controls"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="ControlMenu/ColorRect"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_right = 490.0
+offset_bottom = 570.0
+theme_override_font_sizes/font_size = 20
+text = "
+
+
+A / Left Arrow    :    Left
+D / Right Arrrow    :    Right
+W / Space / Up Arrow    :    Jump
+E    :    Throw Explosive Bottle
+Q    :    Drink Speed Bottle"
+
+[node name="InformationMenu" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="InformationMenu"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 331.0
+offset_top = 39.0
+offset_right = -331.0
+offset_bottom = -39.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="InformationMenu/ColorRect"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="Label" type="Label" parent="InformationMenu/ColorRect"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_right = 490.0
+offset_bottom = 570.0
+theme_override_font_sizes/font_size = 40
+text = "Information
+"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="InformationMenu/ColorRect"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_right = 490.0
+offset_bottom = 570.0
+theme_override_font_sizes/font_size = 20
+text = "
+
+
+Made for the UCI VGDC Fall 2025 Game Jam
+Time frame: 48 Hours
+Theme: BEYOND THE GRAVE
+
+Game: Pronounced Dead
+
+Team:
+Anthony Melgar
+David Smith
+Kai Loera
+Kayla Lee
+Lucas Lek
+Quin Lebovic
+Rocky Hankin"
+
+[connection signal="pressed" from="TitleScreen/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="TitleScreen/Information" to="." method="_on_information_pressed"]
 [connection signal="pressed" from="TitleScreen/QuitButton" to="." method="_on_quit_button_pressed"]
 [connection signal="pressed" from="TitleScreen/ControlsButton" to="." method="_on_controls_button_pressed"]
-[connection signal="pressed" from="TitleScreen/ControlMenu/ColorRect/Button" to="." method="_on_button_pressed"]
-[connection signal="pressed" from="DeathScreen/RetryButton" to="." method="_on_quit_button_pressed"]
-[connection signal="pressed" from="DeathScreen/RetryButton" to="." method="_on_retry_button_pressed"]
-[connection signal="pressed" from="DeathScreen/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="DeathMenu/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="DeathMenu/RetryButton" to="." method="_on_retry_button_pressed"]
+[connection signal="pressed" from="PauseMenu/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="PauseMenu/RetryButton" to="." method="_on_retry_button_pressed"]
+[connection signal="pressed" from="WinMenu/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="ControlMenu/ColorRect/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="InformationMenu/ColorRect/Button" to="." method="_on_button_pressed"]
