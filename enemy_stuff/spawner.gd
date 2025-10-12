@@ -2,7 +2,7 @@ extends Node2D
 
 var num_active:int 
 @export var limit: int
-var spawn_rate:float = 0.2
+@export var spawn_rate:float = 0.2
 var time_elapsed = 0.2
 @export var spawn_target: String
 
