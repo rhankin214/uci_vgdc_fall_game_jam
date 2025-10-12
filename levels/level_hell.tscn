@@ -1,10 +1,7 @@
-<<<<<<< Updated upstream
-[gd_scene load_steps=11 format=4 uid="uid://dpdeo6xhhc41e"]
-=======
-[gd_scene load_steps=13 format=4 uid="uid://dpdeo6xhhc41e"]
->>>>>>> Stashed changes
+[gd_scene load_steps=12 format=4 uid="uid://dpdeo6xhhc41e"]
 
 [ext_resource type="PackedScene" uid="uid://dwoxkdnlfno8r" path="res://levels/level_parts/base_tiles.tscn" id="1_tbj0x"]
+[ext_resource type="PackedScene" uid="uid://cv86k20rr48cs" path="res://levels/level_parts/bg_music.tscn" id="1_x7b1y"]
 [ext_resource type="PackedScene" uid="uid://efwsmhnrfhhn" path="res://levels/level_parts/background.tscn" id="2_aypnb"]
 [ext_resource type="Texture2D" uid="uid://dwq66qaa7113q" path="res://assets/hell/Hell_Background_with_layers/Top_background(1).png" id="3_lq8y3"]
 [ext_resource type="Texture2D" uid="uid://dpxjko1o3dm63" path="res://assets/hell/Hell_Background_with_layers/Middle_background(2).png" id="4_j1jfi"]
@@ -19,8 +16,10 @@
 
 [node name="LevelHell" type="Node"]
 
+[node name="BGMusic" parent="." instance=ExtResource("1_x7b1y")]
+
 [node name="Background" parent="." instance=ExtResource("2_aypnb")]
-scale = Vector2(1.125, 1.125)
+scale = Vector2(3, 3)
 level_length = 7500.0
 sprites = Array[CompressedTexture2D]([ExtResource("3_lq8y3"), ExtResource("4_j1jfi"), ExtResource("5_xsb1o"), ExtResource("6_x7b1y"), ExtResource("7_a3seq")])
 max_offsets = Array[float]([125.0, 100.0, 75.0, 50.0, 25.0])

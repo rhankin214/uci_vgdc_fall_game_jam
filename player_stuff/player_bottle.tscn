@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://bo7npepoy3u1o"]
 
 [ext_resource type="Script" uid="uid://0ckyic7ytgn6" path="res://player_stuff/player_bottle.gd" id="1_alusq"]
-[ext_resource type="Texture2D" uid="uid://bdfeogjiyw8yu" path="res://icon.svg" id="2_eynxe"]
+[ext_resource type="Texture2D" uid="uid://uppjuk2g23pn" path="res://player_stuff/Potion.png" id="2_eynxe"]
 [ext_resource type="PackedScene" uid="uid://b7bq20q8apyax" path="res://player_stuff/bottle_explosion.tscn" id="3_gdb0p"]
 [ext_resource type="AudioStream" uid="uid://cbs0iviqkhe00" path="res://Sounds/Player/potion.wav" id="4_eynxe"]
 
@@ -20,8 +20,8 @@ collision_mask = 0
 script = ExtResource("1_alusq")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(0, -18)
-scale = Vector2(0.27734375, 0.27734375)
+position = Vector2(0, -20)
+scale = Vector2(0.35, 0.35)
 texture = ExtResource("2_eynxe")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -61,6 +61,7 @@ one_shot = true
 
 [node name="AudioShatter" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("4_eynxe")
+volume_db = 5.0
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="body_entered" from="destroy_area" to="." method="_on_area_2d_body_entered"]
