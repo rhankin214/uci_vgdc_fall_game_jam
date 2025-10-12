@@ -28,7 +28,7 @@ func _on_retry_button_pressed() -> void:
 	$DeathMenu.visible = false
 	$PauseMenu.visible = false
 	$TitleScreen.visible = false
-	get_tree().change_scene_to_file("res://player_test.tscn")
+	get_tree().reload_current_scene()
 	pass # Replace with function body.
 
 func _on_information_pressed() -> void:
