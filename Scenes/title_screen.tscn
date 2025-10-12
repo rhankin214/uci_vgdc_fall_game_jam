@@ -1,6 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://mdsv8rknwgdw"]
+[gd_scene load_steps=5 format=3 uid="uid://mdsv8rknwgdw"]
 
-[ext_resource type="Script" uid="uid://ctrrs0g3o2i60" path="res://scripts/title_screen.gd" id="1_fgkus"]
+[ext_resource type="Script" uid="uid://ctrrs0g3o2i60" path="res://Scripts/title_screen.gd" id="1_fgkus"]
+[ext_resource type="Texture2D" uid="uid://d1vci4i6adxgi" path="res://assets/Title_Image.png" id="2_p3fck"]
 
 [sub_resource type="Theme" id="Theme_p3fck"]
 
@@ -281,6 +282,11 @@ Kayla Lee
 Lucas Lek
 Quin Lebovic
 Rocky Hankin"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(574, 323)
+scale = Vector2(0.8919753, 1.1423612)
+texture = ExtResource("2_p3fck")
 
 [connection signal="pressed" from="TitleScreen/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="TitleScreen/Information" to="." method="_on_information_pressed"]
