@@ -9,3 +9,6 @@ func _input(event: InputEvent) -> void:
 func pause():
 	if autoplay == false:
 		animation_player.pause()
+
+func change_scene():
+	pass
