@@ -19,7 +19,7 @@ func _process(delta: float) -> void:
 			var to_spawn:Node2D = enemy_file.instantiate();
 			
 			to_spawn.name = "Enemy" + var_to_str(num_active)
-			to_spawn.position.x = position.x;
-			to_spawn.position.y = position.y;
 			num_active += 1;
 			get_tree().root.add_child(to_spawn);
+			to_spawn.global_position.x = global_position.x;
+			to_spawn.global_position.y = global_position.y;
