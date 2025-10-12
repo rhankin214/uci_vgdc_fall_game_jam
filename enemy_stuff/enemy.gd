@@ -27,3 +27,4 @@ func _process(delta: float) -> void:
 	
 func _enemy_death():
 	queue_free()
+	print("Dead")

@@ -1,8 +1,8 @@
 [gd_scene load_steps=5 format=3 uid="uid://ccu3q6d4nq6j4"]
 
+[ext_resource type="PackedScene" uid="uid://dnf3m6hluus15" path="res://enemy_stuff/Skeleton.tscn" id="3_68eag"]
 [ext_resource type="Texture2D" uid="uid://bdfeogjiyw8yu" path="res://icon.svg" id="3_wn7n3"]
 [ext_resource type="PackedScene" uid="uid://cfxuvnrbowey6" path="res://player_stuff/player.tscn" id="5_dvvr7"]
-[ext_resource type="PackedScene" uid="uid://dweq2nhicawqk" path="res://enemy_stuff/Ranged.tscn" id="5_wn7n3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ecaj0"]
 size = Vector2(127.11111, 123)
@@ -11,7 +11,6 @@ size = Vector2(127.11111, 123)
 
 [node name="Player" parent="." instance=ExtResource("5_dvvr7")]
 position = Vector2(730, 487)
-tnt_num = 99
 
 [node name="Floor" type="StaticBody2D" parent="."]
 position = Vector2(802, 567)
@@ -26,8 +25,6 @@ texture = ExtResource("3_wn7n3")
 position = Vector2(-0.17991412, -0.81012654)
 shape = SubResource("RectangleShape2D_ecaj0")
 
-[node name="Enemy2" parent="." instance=ExtResource("5_wn7n3")]
-position = Vector2(1296, 392)
-throw_type = 1
-projectileHSpeed = -200.0
-projectileVSpeed = 600.0
+[node name="Enemy" parent="." instance=ExtResource("3_68eag")]
+position = Vector2(1225, 406.00003)
+chase = false

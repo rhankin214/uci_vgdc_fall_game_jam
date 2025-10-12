@@ -6,6 +6,7 @@ extends "res://enemy_stuff/enemy.gd"
 var player_in_range:bool
 var lunging:bool
 var has_lunged:bool = false
+var lungeDir:int = false
 
 func _ready() -> void:
 	time_elapsed = 0;
@@ -21,12 +22,12 @@ func _physics_process(delta: float) -> void:
 	if not is_on_wall():
 		if chase:
 			if lunging:
-				velocity.x = lunge_speed
+				velocity.x = lunge_speed * lungeDir
 			else:
-				velocity.x = walk_speed
+				velocity.x = walk_speed * lungeDir
 		else:
 			if lunging:
-				velocity.x = -lunge_speed
+				velocity.x = -lunge_speed * lungeDir
 		for i in get_slide_collision_count():
 			var collided_with = get_slide_collision(i).get_collider()
 			if(!collided_with.name.contains("Enemy") && !collided_with.name.contains("Floor")):
@@ -39,14 +40,21 @@ func _physics_process(delta: float) -> void:
 		if !chase:
 			chase = true
 
+func _on_lunge_timer_timeout():
+	velocity.y = -300
+	lunging = true
+	has_lunged = true
 
-func _on_range_body_entered(body):
+
+func _on_range_right_body_entered(body):
 	if body.name == "Player":
+		lungeDir = -1
 		player_in_range = true;
 		$lungeTimer.start()
 
 
-func _on_lunge_timer_timeout():
-	velocity.y = -500
-	lunging = true
-	has_lunged = true
+func _on_range_left_body_entered(body):
+	if body.name == "Player":
+		lungeDir = 1
+		player_in_range = true;
+		$lungeTimer.start()
