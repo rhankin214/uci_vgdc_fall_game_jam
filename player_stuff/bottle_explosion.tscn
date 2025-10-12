@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3 uid="uid://b7bq20q8apyax"]
+
+[sub_resource type="Gradient" id="Gradient_veykn"]
+colors = PackedColorArray(0.99498326, 1, 0.03776127, 1, 1, 0.07113153, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ytrmx"]
+gradient = SubResource("Gradient_veykn")
+
+[sub_resource type="Curve" id="Curve_ksoic"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.3595506), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_c5jri"]
+curve = SubResource("Curve_ksoic")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dg5ug"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_max = 400.0
+gravity = Vector3(0, 98, 0)
+linear_accel_min = 1000.0
+linear_accel_max = 1000.0
+damping_min = 28.145
+damping_max = 28.145
+scale_min = 3.0
+scale_max = 5.0
+scale_curve = SubResource("CurveTexture_c5jri")
+color = Color(0.66245234, 0.66245234, 0.6624523, 1)
+color_ramp = SubResource("GradientTexture1D_ytrmx")
+
+[node name="bottle_explosion" type="GPUParticles2D"]
+amount = 300
+lifetime = 0.4
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_dg5ug")

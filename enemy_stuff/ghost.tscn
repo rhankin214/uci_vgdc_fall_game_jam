@@ -1,0 +1,59 @@
+[gd_scene load_steps=10 format=3 uid="uid://b5rwhddtt3sq"]
+
+[ext_resource type="PackedScene" uid="uid://doocxkocogvpq" path="res://enemy_stuff/Enemy.tscn" id="1_grhbm"]
+[ext_resource type="Script" uid="uid://7k7gsbswp8g7" path="res://enemy_stuff/ghost.gd" id="2_wujrf"]
+[ext_resource type="Texture2D" uid="uid://cbmlmmdbm0jjp" path="res://enemy_stuff/ghost_spritesheet.png" id="3_54l1u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_54l1u"]
+size = Vector2(31.528065, 42.120026)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_54l1u"]
+atlas = ExtResource("3_54l1u")
+region = Rect2(0, 0, 576, 504)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4wcpx"]
+atlas = ExtResource("3_54l1u")
+region = Rect2(576, 0, 576, 504)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uo81e"]
+atlas = ExtResource("3_54l1u")
+region = Rect2(1152, 0, 576, 504)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wgedw"]
+atlas = ExtResource("3_54l1u")
+region = Rect2(1728, 0, 576, 504)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xi2aj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_54l1u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4wcpx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uo81e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wgedw")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Enemy" instance=ExtResource("1_grhbm")]
+script = ExtResource("2_wujrf")
+num_frames = 4
+walk_speed = 100.0
+swoop_velocity = Vector2(200, 300)
+
+[node name="area" parent="." index="0"]
+position = Vector2(3.6378539, -2.9248075)
+shape = SubResource("RectangleShape2D_54l1u")
+
+[node name="AnimatedSprite2D" parent="." index="1"]
+scale = Vector2(0.1, 0.1)
+sprite_frames = SubResource("SpriteFrames_xi2aj")
+frame_progress = 0.9984088

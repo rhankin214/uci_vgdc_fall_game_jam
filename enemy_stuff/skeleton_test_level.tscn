@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://ccu3q6d4nq6j4"]
+
+[ext_resource type="PackedScene" uid="uid://dnf3m6hluus15" path="res://enemy_stuff/Skeleton.tscn" id="3_68eag"]
+[ext_resource type="Texture2D" uid="uid://bdfeogjiyw8yu" path="res://icon.svg" id="3_wn7n3"]
+[ext_resource type="PackedScene" uid="uid://cfxuvnrbowey6" path="res://player_stuff/player.tscn" id="5_dvvr7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ecaj0"]
+size = Vector2(127.11111, 123)
+
+[node name="TestLevel" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("5_dvvr7")]
+position = Vector2(730, 487)
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(802, 567)
+scale = Vector2(12.958267, 1.2343752)
+collision_layer = 7
+collision_mask = 7
+
+[node name="Sprite2D" type="Sprite2D" parent="Floor"]
+texture = ExtResource("3_wn7n3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+position = Vector2(-0.17991412, -0.81012654)
+shape = SubResource("RectangleShape2D_ecaj0")
+
+[node name="Enemy" parent="." instance=ExtResource("3_68eag")]
+position = Vector2(1225, 406.00003)
+chase = false
