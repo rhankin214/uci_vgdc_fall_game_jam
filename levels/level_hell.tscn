@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=4 uid="uid://dpdeo6xhhc41e"]
+[gd_scene load_steps=10 format=4 uid="uid://dpdeo6xhhc41e"]
 
 [ext_resource type="PackedScene" uid="uid://dwoxkdnlfno8r" path="res://levels/level_parts/base_tiles.tscn" id="1_tbj0x"]
 [ext_resource type="PackedScene" uid="uid://efwsmhnrfhhn" path="res://levels/level_parts/background.tscn" id="2_aypnb"]
@@ -8,11 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://lbg8mlku2bw1" path="res://assets/hell/Hell_Background_with_layers/Back_background(4).png" id="6_x7b1y"]
 [ext_resource type="Texture2D" uid="uid://p1n5l1y0a54p" path="res://assets/hell/Hell_Background_with_layers/Background_color(5).png" id="7_a3seq"]
 [ext_resource type="PackedScene" uid="uid://cfxuvnrbowey6" path="res://player_stuff/player.tscn" id="8_j1jfi"]
-[ext_resource type="Script" uid="uid://bqo2p23hs8jc5" path="res://scripts/menu_script.gd" id="9_xsb1o"]
+[ext_resource type="PackedScene" uid="uid://dnf3m6hluus15" path="res://enemy_stuff/Skeleton.tscn" id="9_xsb1o"]
 
-[sub_resource type="Theme" id="Theme_x7b1y"]
-
-[sub_resource type="Theme" id="Theme_xsb1o"]
+[sub_resource type="Theme" id="Theme_j1jfi"]
 
 [node name="LevelHell" type="Node"]
 
@@ -28,18 +26,10 @@ tile_map_data = PackedByteArray("AAD7/wEAAQAAAAAAAAD9/wEAAQABAAAAAAD8/wEAAQABAAA
 [node name="Player" parent="." instance=ExtResource("8_j1jfi")]
 JUMP_VELOCITY = -750.0
 
-[node name="Control" type="Control" parent="."]
-process_mode = 3
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-script = ExtResource("9_xsb1o")
-
-[node name="DeathMenu" type="CanvasLayer" parent="Control"]
+[node name="DeathMenu" type="CanvasLayer" parent="."]
 visible = false
 
-[node name="Label" type="Label" parent="Control/DeathMenu"]
+[node name="Label" type="Label" parent="DeathMenu"]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -53,29 +43,28 @@ text = "YOU DIED"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MainMenuButton" type="Button" parent="Control/DeathMenu"]
+[node name="MainMenuButton" type="Button" parent="DeathMenu"]
 custom_minimum_size = Vector2(200, 75)
 offset_left = 476.0
 offset_top = 490.0
 offset_right = 676.0
 offset_bottom = 565.0
-theme = SubResource("Theme_x7b1y")
+theme = SubResource("Theme_j1jfi")
 text = "Main Menu"
 
-[node name="RetryButton" type="Button" parent="Control/DeathMenu"]
+[node name="RetryButton" type="Button" parent="DeathMenu"]
 custom_minimum_size = Vector2(200, 75)
 offset_left = 476.0
 offset_top = 400.0
 offset_right = 676.0
 offset_bottom = 475.0
-theme = SubResource("Theme_x7b1y")
+theme = SubResource("Theme_j1jfi")
 text = "Retry"
 
-[node name="PauseMenu" type="CanvasLayer" parent="Control"]
-process_mode = 3
+[node name="PauseMenu" type="CanvasLayer" parent="."]
 visible = false
 
-[node name="Label" type="Label" parent="Control/PauseMenu"]
+[node name="Label" type="Label" parent="PauseMenu"]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -89,25 +78,20 @@ text = "PAUSED"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MainMenuButton" type="Button" parent="Control/PauseMenu"]
+[node name="MainMenuButton" type="Button" parent="PauseMenu"]
 custom_minimum_size = Vector2(200, 75)
 offset_left = 476.0
 offset_top = 490.0
 offset_right = 676.0
 offset_bottom = 565.0
-theme = SubResource("Theme_xsb1o")
+theme = SubResource("Theme_j1jfi")
 text = "Main Menu"
 
-[node name="RetryButton" type="Button" parent="Control/PauseMenu"]
+[node name="RetryButton" type="Button" parent="PauseMenu"]
 custom_minimum_size = Vector2(200, 75)
 offset_left = 476.0
 offset_top = 400.0
 offset_right = 676.0
 offset_bottom = 475.0
-theme = SubResource("Theme_xsb1o")
+theme = SubResource("Theme_j1jfi")
 text = "Retry"
-
-[connection signal="pressed" from="Control/DeathMenu/MainMenuButton" to="Control" method="_on_main_menu_button_pressed"]
-[connection signal="pressed" from="Control/DeathMenu/RetryButton" to="Control" method="_on_retry_button_pressed"]
-[connection signal="pressed" from="Control/PauseMenu/MainMenuButton" to="Control" method="_on_main_menu_button_pressed"]
-[connection signal="pressed" from="Control/PauseMenu/RetryButton" to="Control" method="_on_retry_button_pressed"]
