@@ -1,6 +1,14 @@
 extends Node2D
-@export var destination: String = "res://levels/level_hell.tscn"
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
-		get_tree().change_scene_to_file(destination)
+		var cur_scene = get_tree().get_current_scene().get_name()
+		print(cur_scene)
+		if cur_scene == "LevelHell":
+			get_tree().change_scene_to_file("res://levels/level_cave.tscn")
+		elif cur_scene == "LevelCave":
+			get_tree().change_scene_to_file("res://levels/level_mausoleum.tscn")
+		elif cur_scene == "LevelHell":
+			get_tree().change_scene_to_file("res://Scenes/title_screen.tscn")
+			$TitleScreen.visible = false
+			$WinMenu.visible = true
