@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://dnf3m6hluus15"]
+[gd_scene load_steps=13 format=3 uid="uid://dnf3m6hluus15"]
 
 [ext_resource type="Script" uid="uid://cmlpyj4ele3x3" path="res://enemy_stuff/skeleton.gd" id="1_w0awl"]
 [ext_resource type="Texture2D" uid="uid://msduyo40iwok" path="res://enemy_stuff/Skeleton_placeholder.png" id="2_w0awl"]
@@ -8,6 +8,63 @@ radius = 83.22578
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7a3o0"]
 size = Vector2(16, 53.798813)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w0awl"]
+atlas = ExtResource("2_w0awl")
+region = Rect2(0, 0, 24, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fgeaf"]
+atlas = ExtResource("2_w0awl")
+region = Rect2(24, 0, 24, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cdp12"]
+atlas = ExtResource("2_w0awl")
+region = Rect2(48, 0, 24, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_knn1m"]
+atlas = ExtResource("2_w0awl")
+region = Rect2(72, 0, 24, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yd7yj"]
+atlas = ExtResource("2_w0awl")
+region = Rect2(96, 0, 24, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4hrpw"]
+atlas = ExtResource("2_w0awl")
+region = Rect2(120, 0, 24, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sr7ug"]
+atlas = ExtResource("2_w0awl")
+region = Rect2(144, 0, 24, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_07yob"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w0awl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fgeaf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cdp12")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_knn1m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yd7yj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4hrpw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sr7ug")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Enemy" type="CharacterBody2D"]
 scale = Vector2(3.2986484, 3.0879166)
@@ -33,11 +90,11 @@ shape = SubResource("CircleShape2D_w0awl")
 position = Vector2(-0.30315447, 0.323843)
 shape = SubResource("RectangleShape2D_7a3o0")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("2_w0awl")
-hframes = 7
-
 [node name="deathTimer" type="Timer" parent="."]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_07yob")
+frame_progress = 0.43239546
 
 [connection signal="timeout" from="lungeTimer" to="." method="_on_lunge_timer_timeout"]
 [connection signal="body_entered" from="range" to="." method="_on_range_body_entered"]
