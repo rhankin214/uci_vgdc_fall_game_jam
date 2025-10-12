@@ -3,31 +3,37 @@
 [ext_resource type="Script" uid="uid://cmlpyj4ele3x3" path="res://enemy_stuff/skeleton.gd" id="1_w0awl"]
 [ext_resource type="Texture2D" uid="uid://msduyo40iwok" path="res://enemy_stuff/Skeleton_placeholder.png" id="2_w0awl"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_w0awl"]
-radius = 83.22578
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w0awl"]
+size = Vector2(175.2233, 56.996353)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7a3o0"]
 size = Vector2(16, 53.798813)
 
 [node name="Enemy" type="CharacterBody2D"]
 scale = Vector2(3.2986484, 3.0879166)
-collision_layer = 4
-collision_mask = 4
+collision_layer = 2
 script = ExtResource("1_w0awl")
-walk_speed = 250.0
-sprint_speed = 400.0
-lunge_speed = 750.0
+lunge_speed = 500.0
 chase = true
+walk_speed = 350.0
 
 [node name="lungeTimer" type="Timer" parent="."]
 wait_time = 0.1
 one_shot = true
 
-[node name="range" type="Area2D" parent="."]
+[node name="rangeRight" type="Area2D" parent="."]
 position = Vector2(-0.30315447, 0.32384303)
 
-[node name="LungeRange" type="CollisionShape2D" parent="range"]
-shape = SubResource("CircleShape2D_w0awl")
+[node name="LungeRight" type="CollisionShape2D" parent="rangeRight"]
+position = Vector2(95.49367, 0.3238416)
+shape = SubResource("RectangleShape2D_w0awl")
+
+[node name="rangeLeft" type="Area2D" parent="."]
+position = Vector2(-0.30315447, 0.32384303)
+
+[node name="LungeLeft" type="CollisionShape2D" parent="rangeLeft"]
+position = Vector2(-95.49364, 0.3238416)
+shape = SubResource("RectangleShape2D_w0awl")
 
 [node name="area" type="CollisionShape2D" parent="."]
 position = Vector2(-0.30315447, 0.323843)
@@ -38,7 +44,10 @@ texture = ExtResource("2_w0awl")
 hframes = 7
 
 [node name="deathTimer" type="Timer" parent="."]
+wait_time = 0.001
+one_shot = true
 
 [connection signal="timeout" from="lungeTimer" to="." method="_on_lunge_timer_timeout"]
-[connection signal="body_entered" from="range" to="." method="_on_range_body_entered"]
+[connection signal="body_entered" from="rangeRight" to="." method="_on_range_right_body_entered"]
+[connection signal="body_entered" from="rangeLeft" to="." method="_on_range_left_body_entered"]
 [connection signal="timeout" from="deathTimer" to="." method="_on_death_timer_timeout"]
