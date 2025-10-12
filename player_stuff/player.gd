@@ -5,7 +5,7 @@ extends CharacterBody2D
 @export var speed_num = 1
 @export var tnt_num = 1
 
-enum State{IDLE, WALK, JUMP, DOWN, ATTACK, THROW}
+enum State{IDLE, WALK, JUMP, DOWN, ATTACK, THROW, LANDING}
 var current_state: State = State.IDLE
 
 var auto_run = false
@@ -45,10 +45,7 @@ func _physics_process(delta: float) -> void:
 		direction = 1 * sign(transform.x.x)
 		
 	if direction:
-		if throwing:
-			velocity.x = 0
-		else:
-			velocity.x = move_toward(velocity.x, SPEED * direction, acceleration)
+		velocity.x = move_toward(velocity.x, SPEED * direction, acceleration)
 	else:
 		velocity.x = move_toward(velocity.x, 0, acceleration)
 
@@ -114,7 +111,7 @@ func update_states():
 		
 		State.DOWN when is_on_floor():
 			if velocity.x == 0:
-				current_state = State.IDLE
+				current_state = State.LANDING
 			else:
 				current_state = State.WALK
 		
@@ -126,6 +123,12 @@ func update_states():
 					current_state = State.IDLE
 				else:
 					current_state = State.WALK
+		State.LANDING:
+			await $AnimationPlayer.animation_finished
+			if velocity.x == 0:
+				current_state = State.IDLE
+			else:
+				current_state = State.WALK
 		
 		State.THROW when throwing == false:
 			if not is_on_floor() and velocity.y > 0:
@@ -147,6 +150,7 @@ func update_animations():
 		State.DOWN: $AnimationPlayer.play("Fall")
 		State.ATTACK: $AnimationPlayer.play("attack")
 		State.THROW: $AnimationPlayer.play("throw")
+		State.LANDING: $AnimationPlayer.play("Landing")
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if "Enemy" in body.name:

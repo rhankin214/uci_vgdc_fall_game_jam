@@ -1,5 +1,69 @@
-[gd_scene load_steps=2 format=3 uid="uid://pnv0fidn1f28"]
+[gd_scene load_steps=11 format=3 uid="uid://pnv0fidn1f28"]
 
 [ext_resource type="PackedScene" uid="uid://doocxkocogvpq" path="res://enemy_stuff/Enemy.tscn" id="1_8le60"]
+[ext_resource type="Texture2D" uid="uid://bw22x60jylga2" path="res://assets/zombie/zombie_spritesheet.png" id="2_exxhv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exxhv"]
+size = Vector2(20, 45.9857)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_exxhv"]
+atlas = ExtResource("2_exxhv")
+region = Rect2(0, 0, 400, 700)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3foog"]
+atlas = ExtResource("2_exxhv")
+region = Rect2(400, 0, 400, 700)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_seicf"]
+atlas = ExtResource("2_exxhv")
+region = Rect2(800, 0, 400, 700)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_42cbw"]
+atlas = ExtResource("2_exxhv")
+region = Rect2(1200, 0, 400, 700)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_866b4"]
+atlas = ExtResource("2_exxhv")
+region = Rect2(1600, 0, 400, 700)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ym0lf"]
+atlas = ExtResource("2_exxhv")
+region = Rect2(2000, 0, 400, 700)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qh2x7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_exxhv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3foog")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_seicf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_42cbw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_866b4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ym0lf")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Enemy" instance=ExtResource("1_8le60")]
+num_frames = 6
+
+[node name="area" parent="." index="0"]
+position = Vector2(-0.30315447, 0.32384303)
+shape = SubResource("RectangleShape2D_exxhv")
+
+[node name="AnimatedSprite2D" parent="." index="1"]
+position = Vector2(-1.5, 0)
+scale = Vector2(0.07, 0.07)
+sprite_frames = SubResource("SpriteFrames_qh2x7")

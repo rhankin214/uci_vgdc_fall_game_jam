@@ -13,7 +13,8 @@ var cool_down_timer: float
 func _ready():
 	time_elapsed = 0
 	cool_down_timer = cool_down
-	sprite = $Sprite2D
+	sprite = $AnimatedSprite2D;
+	sprite.play()
 
 func _process(delta: float) -> void:
 	if(not swooping):
@@ -43,4 +44,3 @@ func _process(delta: float) -> void:
 		if(position.y > player_pos.y + 600):
 			swoop_velocity.y *= -1
 	time_elapsed += delta
-	_animate();

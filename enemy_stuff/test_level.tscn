@@ -15,12 +15,11 @@ size = Vector2(127.11111, 123)
 
 [node name="TestLevel" type="Node2D"]
 
-[node name="Background" parent="." node_paths=PackedStringArray("player") instance=ExtResource("1_gyd8v")]
+[node name="Background" parent="." instance=ExtResource("1_gyd8v")]
 scale = Vector2(1.1, 1.1)
 level_length = 7500.0
 sprites = Array[CompressedTexture2D]([ExtResource("2_ij1hw"), ExtResource("3_lkk2w"), ExtResource("4_cefqy"), ExtResource("5_c4uhq")])
 max_offsets = Array[float]([100.0, 75.0, 50.0, 25.0])
-player = NodePath("../Player")
 
 [node name="Enemy2" parent="." instance=ExtResource("1_rw8n8")]
 position = Vector2(215, 231)
