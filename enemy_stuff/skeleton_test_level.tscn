@@ -1,22 +1,64 @@
-[gd_scene load_steps=5 format=3 uid="uid://ccu3q6d4nq6j4"]
+[gd_scene load_steps=8 format=4 uid="uid://ccu3q6d4nq6j4"]
 
 [ext_resource type="PackedScene" uid="uid://dnf3m6hluus15" path="res://enemy_stuff/Skeleton.tscn" id="3_68eag"]
 [ext_resource type="Texture2D" uid="uid://bdfeogjiyw8yu" path="res://icon.svg" id="3_wn7n3"]
+[ext_resource type="Texture2D" uid="uid://dpkulvjkt6jtr" path="res://assets/cave/dirt_tileset.png" id="4_74bxb"]
 [ext_resource type="PackedScene" uid="uid://cfxuvnrbowey6" path="res://player_stuff/player.tscn" id="5_dvvr7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ecaj0"]
 size = Vector2(127.11111, 123)
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dvvr7"]
+texture = ExtResource("4_74bxb")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+6:0/0 = 0
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+8:0/0 = 0
+8:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+8:1/0 = 0
+8:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+8:2/0 = 0
+8:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+
+[sub_resource type="TileSet" id="TileSet_wn7n3"]
+tile_size = Vector2i(128, 128)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_dvvr7")
+
 [node name="TestLevel" type="Node2D"]
 
 [node name="Player" parent="." instance=ExtResource("5_dvvr7")]
 position = Vector2(730, 487)
+JUMP_VELOCITY = -850.0
 
 [node name="Floor" type="StaticBody2D" parent="."]
-position = Vector2(802, 567)
+position = Vector2(992, 2091)
 scale = Vector2(12.958267, 1.2343752)
 collision_layer = 7
 collision_mask = 7
+metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="Floor"]
 texture = ExtResource("3_wn7n3")
@@ -26,5 +68,11 @@ position = Vector2(-0.17991412, -0.81012654)
 shape = SubResource("RectangleShape2D_ecaj0")
 
 [node name="Enemy" parent="." instance=ExtResource("3_68eag")]
-position = Vector2(1225, 406.00003)
+position = Vector2(-1289, 314)
 chase = false
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+position = Vector2(594, 429)
+scale = Vector2(1.1, 1.1)
+tile_map_data = PackedByteArray("AAD+/wAAAAAAAAAAAAD//wAAAAABAAAAAAD9/wAAAAAGAAAAAAAAAAAAAAACAAAAAAABAAAAAAAEAAAAAAACAAAAAAAGAAAAAAD8/wAAAAAFAAAAAAD8/wEAAAAAAAEAAAACAAEAAAACAAEAAAD9/wEAAAABAAEAAAD+/wEAAAAAAAEAAAD//wEAAAABAAEAAAAAAAEAAAACAAEAAAABAAEAAAABAAEAAAD8/wIAAAAAAAIAAAACAAIAAAACAAIAAAD9/wIAAAABAAIAAAD+/wIAAAAAAAIAAAD//wIAAAABAAIAAAAAAAIAAAACAAIAAAABAAIAAAABAAIAAAD7/wAAAAAEAAAAAAD7/wEAAAAIAAAAAAD7/wIAAAAIAAAAAADz/wAAAAAIAAAAAADz/wEAAAAIAAAAAADz/wIAAAAIAAAAAAD0/wAAAAAIAAAAAAD0/wEAAAAIAAAAAAD0/wIAAAAIAAAAAAD1/wAAAAAIAAAAAAD1/wEAAAAIAAAAAAD1/wIAAAAIAAAAAAD2/wAAAAAIAAAAAAD2/wEAAAAIAAAAAAD2/wIAAAAIAAAAAAD3/wIAAAAIAAAAAADt/wAAAAAIAAAAAADt/wEAAAAIAAAAAADt/wIAAAAIAAAAAADu/wAAAAAIAAAAAADu/wEAAAAIAAAAAADu/wIAAAAIAAAAAADy/wAAAAAIAAAAAADy/wEAAAAIAAAAAADy/wIAAAAIAAAAAADv/wAAAAAIAAAAAADv/wEAAAAIAAAAAADv/wIAAAAIAAAAAADw/wAAAAAIAAAAAADw/wEAAAAIAAAAAADw/wIAAAAIAAAAAADx/wAAAAAIAAAAAADx/wEAAAAIAAAAAADx/wIAAAAIAAAAAAD3/wAAAAAIAAAAAAD3/wEAAAAIAAAAAAADAAAAAAAAAAEAAAAEAAAAAAABAAEAAAAFAAAAAAABAAEAAAAGAAAAAAABAAEAAAAGAAEAAAABAAEAAAAGAAIAAAABAAIAAAAHAAAAAAABAAEAAAAHAAEAAAABAAEAAAAHAAIAAAABAAIAAAAIAAAAAAABAAEAAAAIAAEAAAABAAEAAAAIAAIAAAABAAIAAAADAP//AAAAAAAAAAADAAEAAAAAAAEAAAADAAIAAAAAAAIAAAAEAP//AAABAAAAAAAEAAEAAAABAAEAAAAEAAIAAAABAAIAAAAFAP//AAABAAAAAAAFAAEAAAABAAEAAAAFAAIAAAABAAIAAAAGAP//AAABAAAAAAAHAP//AAABAAAAAAAIAP//AAABAAAAAAA=")
+tile_set = SubResource("TileSet_wn7n3")
