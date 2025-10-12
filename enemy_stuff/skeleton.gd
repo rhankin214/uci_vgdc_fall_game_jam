@@ -73,6 +73,7 @@ func _on_range_right_body_entered(body):
 		lungeDir = -1
 		player_in_range = true;
 		$lungeTimer.start()
+		$AnimatedSprite2D.scale.x = 0.1
 
 
 func _on_range_left_body_entered(body):
@@ -80,6 +81,7 @@ func _on_range_left_body_entered(body):
 		lungeDir = 1
 		player_in_range = true
 		$lungeTimer.start()
+		$AnimatedSprite2D.scale.x = -0.1
 
 
 func _on_jump_cooldown_timer_timeout():
