@@ -158,8 +158,8 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 
 func _on_speed_timer_timeout() -> void:
 	SPEED = DEFAULT_SPEED
-	$Speed_particles.emitting = true
-	$Speed_particles2.emitting = true
+	$Speed_particles.emitting = false
+	$Speed_particles2.emitting =false
 
 
 func _on_coyote_timer_timeout() -> void:
