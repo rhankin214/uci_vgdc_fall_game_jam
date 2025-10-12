@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://cv86k20rr48cs"]
+
+[ext_resource type="Script" uid="uid://di3no1y55bhig" path="res://levels/level_parts/bg_music.gd" id="1_qokex"]
+[ext_resource type="AudioStream" uid="uid://drqpupwby4ohx" path="res://Sounds/Music/song_intro.wav" id="2_bjipq"]
+[ext_resource type="AudioStream" uid="uid://da6rx5n4r48bc" path="res://Sounds/Music/song_dirt.wav" id="3_xni12"]
+[ext_resource type="AudioStream" uid="uid://behj48mh3vnsx" path="res://Sounds/Music/song_hell.wav" id="4_mi5wl"]
+[ext_resource type="AudioStream" uid="uid://cpw8kywqg4tnt" path="res://Sounds/Music/song_mausoleum.wav" id="5_hasyj"]
+
+[node name="BGMusic" type="Node"]
+script = ExtResource("1_qokex")
+
+[node name="IntroPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_bjipq")
+volume_db = 5.0
+
+[node name="CaveMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_xni12")
+volume_db = 5.0
+
+[node name="HellMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_mi5wl")
+volume_db = 5.0
+
+[node name="MausoleumMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_hasyj")
+volume_db = 5.0
+
+[connection signal="finished" from="IntroPlayer" to="." method="_on_intro_player_finished"]
+[connection signal="finished" from="CaveMusic" to="." method="_on_cave_music_finished"]
+[connection signal="finished" from="HellMusic" to="." method="_on_hell_music_finished"]
+[connection signal="finished" from="MausoleumMusic" to="." method="_on_mausoleum_music_finished"]

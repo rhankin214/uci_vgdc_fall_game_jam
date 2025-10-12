@@ -21,7 +21,8 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	# background follows the player
-	position = player.position
+	position.x = player.position.x
+	position.y = player.position.y - 200
 	# adjust parallax based on player position
 	for i in range(layers.size()):
 		# sorry for the math. this makes the layers look good i promise
