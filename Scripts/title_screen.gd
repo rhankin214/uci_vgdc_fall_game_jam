@@ -2,7 +2,7 @@ extends Control
 
 func _on_start_button_pressed() -> void:
 	$TitleScreen.visible = false
-	get_tree().change_scene_to_file("res://player_test.tscn")
+	get_tree().change_scene_to_file("res://levels/level_hell.tscn")
 	pass # Replace with function body.
 
 func _on_quit_button_pressed() -> void:

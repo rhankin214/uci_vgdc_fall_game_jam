@@ -16,7 +16,6 @@ grow_vertical = 2
 script = ExtResource("1_klylv")
 
 [node name="TitleScreen" type="CanvasLayer" parent="."]
-visible = false
 
 [node name="Label" type="Label" parent="TitleScreen"]
 custom_minimum_size = Vector2(500, 250)
@@ -146,6 +145,7 @@ theme = SubResource("Theme_p3fck")
 text = "Retry"
 
 [node name="WinMenu" type="CanvasLayer" parent="."]
+visible = false
 
 [node name="Label" type="Label" parent="WinMenu"]
 anchors_preset = 5
