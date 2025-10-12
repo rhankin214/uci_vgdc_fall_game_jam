@@ -240,7 +240,13 @@ Theme: BEYOND THE GRAVE
 Game: Pronounced Dead
 
 Team:
-"
+Anthony Melgar
+David Smith
+Kai Loera
+Kayla Lee
+Lucas Lek
+Quin Lebovic
+Rocky Hankin"
 
 [connection signal="pressed" from="TitleScreen/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="TitleScreen/Information" to="." method="_on_information_pressed"]
