@@ -3,6 +3,8 @@ extends "res://enemy_stuff/enemy.gd"
 @export var lunge_speed: float
 @export var chase:bool
 
+var player
+
 var player_in_range:bool
 var lunging:bool
 var has_lunged:bool = false
@@ -10,9 +12,11 @@ var lungeDir:int = false
 
 func _ready() -> void:
 	time_elapsed = 0;
-	sprite = $Sprite2D;
+	sprite = $AnimatedSprite2D;
+	sprite.play()
 	player_in_range = false;
 	lunging = false;
+	player = get_tree().root.get_node("Player")
 
 func _physics_process(delta: float) -> void:
 	var on_floor = is_on_floor()
@@ -22,7 +26,7 @@ func _physics_process(delta: float) -> void:
 	if not is_on_wall():
 		if chase:
 			if lunging:
-				velocity.x = lunge_speed * lungeDir
+				velocity.x = -lunge_speed * lungeDir
 			else:
 				velocity.x = walk_speed * lungeDir
 		else:

@@ -69,6 +69,7 @@ func _physics_process(delta: float) -> void:
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("bottle_throw"):
 		if tnt_num > 0:
+			$AudioPlayers/Whoosh.play()
 			tnt_num -= 1
 			throwing = true
 			current_state = State.THROW
@@ -78,6 +79,7 @@ func _input(_event: InputEvent) -> void:
 	
 	if Input.is_action_just_pressed("attack"):
 		attacking = true
+		$AudioPlayers/SwordSwing.play()
 		current_state = State.ATTACK
 		await $AnimationPlayer.animation_finished
 		attacking = false
@@ -165,8 +167,8 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 
 func _on_speed_timer_timeout() -> void:
 	SPEED = DEFAULT_SPEED
-	$Speed_particles.emitting = true
-	$Speed_particles2.emitting = true
+	$Speed_particles.emitting = false
+	$Speed_particles2.emitting =false
 
 
 func _on_coyote_timer_timeout() -> void:
