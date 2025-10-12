@@ -15,6 +15,7 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	
+	self.rotation = velocity.angle()
 	move_and_slide()
 
 func _on_timer_timeout() -> void:
@@ -31,8 +32,8 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 
 
 func _on_area_of_effect_body_entered(body: Node2D) -> void:
-	if body.is_in_group("enemy"):
-			body.hit()
+	if body.name == "enemy":
+			body._enemy_death()
 
 
 func _on_aoe_timer_timeout() -> void:

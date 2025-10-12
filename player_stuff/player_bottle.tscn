@@ -33,14 +33,16 @@ one_shot = true
 autostart = true
 
 [node name="destroy_area" type="Area2D" parent="."]
-collision_layer = 9
-collision_mask = 9
+collision_layer = 5
+collision_mask = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="destroy_area"]
 position = Vector2(0, -18)
 shape = SubResource("CircleShape2D_aypcp")
 
 [node name="area_of_effect" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="area_of_effect"]
 position = Vector2(0, -18)
@@ -48,7 +50,7 @@ shape = SubResource("CircleShape2D_lusd6")
 disabled = true
 
 [node name="AOE Timer" type="Timer" parent="."]
-wait_time = 2.0
+wait_time = 0.5
 one_shot = true
 
 [node name="bottle_explosion" parent="." instance=ExtResource("3_gdb0p")]
