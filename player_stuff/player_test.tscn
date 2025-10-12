@@ -29,7 +29,9 @@ shape = SubResource("RectangleShape2D_psp7o")
 position = Vector2(0, -13)
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="."]
+collision_layer = 7
+collision_mask = 7
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
-position = Vector2(420, -289)
+position = Vector2(177, -85)
 shape = SubResource("RectangleShape2D_e0b2u")

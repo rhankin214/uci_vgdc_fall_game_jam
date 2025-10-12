@@ -32,7 +32,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 
 
 func _on_area_of_effect_body_entered(body: Node2D) -> void:
-	if body.name == "enemy":
+	if body.name == "Enemy":
 			body._enemy_death()
 
 

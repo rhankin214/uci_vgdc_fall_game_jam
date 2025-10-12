@@ -15,6 +15,8 @@ var coyote_frames = 6
 var coyote = false
 var last_floor = false
 var acceleration: = 100
+var attacking = false
+var throwing = false
 
 func _ready() -> void:
 	$coyote_timer.wait_time = coyote_frames / 60.0
@@ -40,10 +42,13 @@ func _physics_process(delta: float) -> void:
 	if not auto_run:
 		direction = Input.get_axis("move_left", "move_right")
 	else:
-		direction = 1
+		direction = 1 * sign(transform.x.x)
 		
 	if direction:
-		velocity.x = move_toward(velocity.x, SPEED * direction, acceleration)
+		if throwing:
+			velocity.x = 0
+		else:
+			velocity.x = move_toward(velocity.x, SPEED * direction, acceleration)
 	else:
 		velocity.x = move_toward(velocity.x, 0, acceleration)
 
@@ -61,11 +66,17 @@ func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("bottle_throw"):
 		if tnt_num > 0:
 			tnt_num -= 1
-			$AnimationPlayer.play("throw")
+			throwing = true
+			current_state = State.THROW
 			throw()
+			await $AnimationPlayer.animation_finished
+			throwing = false
 	
 	if Input.is_action_just_pressed("attack"):
-		$AnimationPlayer.play("attack")
+		attacking = true
+		current_state = State.ATTACK
+		await $AnimationPlayer.animation_finished
+		attacking = false
 	
 	if Input.is_action_just_pressed("auto_run"):
 		auto_run = !auto_run
@@ -81,6 +92,7 @@ func _input(_event: InputEvent) -> void:
 func throw():
 	var Projectile = generic_bottle.instantiate()
 	Projectile.pos = global_position
+	Projectile.pos.y -= 50
 	Projectile.player_speed = velocity.x
 	Projectile.direction = Vector2(1 * sign(transform.x.x), -1)
 	get_parent().add_child(Projectile)
@@ -105,6 +117,24 @@ func update_states():
 				current_state = State.IDLE
 			else:
 				current_state = State.WALK
+		
+		State.ATTACK when attacking == false:
+			if not is_on_floor() and velocity.y > 0:
+				current_state = State.DOWN
+			else:
+				if velocity.x == 0:
+					current_state = State.IDLE
+				else:
+					current_state = State.WALK
+		
+		State.THROW when throwing == false:
+			if not is_on_floor() and velocity.y > 0:
+				current_state = State.DOWN
+			else:
+				if velocity.x == 0:
+					current_state = State.IDLE
+				else:
+					current_state = State.WALK
 
 func update_animations():
 	if velocity.x != 0:
@@ -115,11 +145,12 @@ func update_animations():
 		State.WALK: $AnimationPlayer.play("Walk")
 		State.JUMP: $AnimationPlayer.play("Jump")
 		State.DOWN: $AnimationPlayer.play("Fall")
+		State.ATTACK: $AnimationPlayer.play("attack")
+		State.THROW: $AnimationPlayer.play("throw")
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	if body.name == "enemy":
+	if body.name == "Enemy":
 		body._enemy_death()
-
 
 func _on_speed_timer_timeout() -> void:
 	SPEED = DEFAULT_SPEED
