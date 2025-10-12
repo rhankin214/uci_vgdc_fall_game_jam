@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://lbg8mlku2bw1" path="res://assets/hell/Hell_Background_with_layers/Back_background(4).png" id="6_x7b1y"]
 [ext_resource type="Texture2D" uid="uid://p1n5l1y0a54p" path="res://assets/hell/Hell_Background_with_layers/Background_color(5).png" id="7_a3seq"]
 [ext_resource type="PackedScene" uid="uid://cfxuvnrbowey6" path="res://player_stuff/player.tscn" id="8_j1jfi"]
-[ext_resource type="Script" uid="uid://bqo2p23hs8jc5" path="res://Scripts/menu_script.gd" id="9_xsb1o"]
+[ext_resource type="Script" uid="uid://bqo2p23hs8jc5" path="res://scripts/menu_script.gd" id="9_xsb1o"]
 
 [sub_resource type="Theme" id="Theme_j1jfi"]
 
