@@ -1,0 +1,44 @@
+[gd_scene load_steps=11 format=3 uid="uid://cm8kx82dvixvd"]
+
+[ext_resource type="PackedScene" uid="uid://efwsmhnrfhhn" path="res://levels/level_parts/background.tscn" id="1_gyd8v"]
+[ext_resource type="PackedScene" uid="uid://b5rwhddtt3sq" path="res://enemy_stuff/ghost.tscn" id="1_rw8n8"]
+[ext_resource type="Texture2D" uid="uid://bdfeogjiyw8yu" path="res://icon.svg" id="2_17u50"]
+[ext_resource type="Texture2D" uid="uid://4mvyntt3aklb" path="res://assets/cave/cave_3.png" id="2_ij1hw"]
+[ext_resource type="Texture2D" uid="uid://b117pp0ofmowm" path="res://assets/cave/cave_2.png" id="3_lkk2w"]
+[ext_resource type="PackedScene" uid="uid://bap0cqqiho7lr" path="res://enemy_stuff/Spawner.tscn" id="3_nxvth"]
+[ext_resource type="Texture2D" uid="uid://wj45rbokbxd" path="res://assets/cave/cave_1.png" id="4_cefqy"]
+[ext_resource type="PackedScene" uid="uid://cfxuvnrbowey6" path="res://player_stuff/player.tscn" id="4_rw8n8"]
+[ext_resource type="Texture2D" uid="uid://bqpxtp4xfebly" path="res://assets/cave/cave_back.png" id="5_c4uhq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ecaj0"]
+size = Vector2(127.11111, 123)
+
+[node name="TestLevel" type="Node2D"]
+
+[node name="Background" parent="." instance=ExtResource("1_gyd8v")]
+scale = Vector2(1.1, 1.1)
+level_length = 7500.0
+sprites = Array[CompressedTexture2D]([ExtResource("2_ij1hw"), ExtResource("3_lkk2w"), ExtResource("4_cefqy"), ExtResource("5_c4uhq")])
+max_offsets = Array[float]([100.0, 75.0, 50.0, 25.0])
+
+[node name="Enemy2" parent="." instance=ExtResource("1_rw8n8")]
+position = Vector2(215, 231)
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(802, 567)
+scale = Vector2(43.390915, 1.2343752)
+
+[node name="Sprite2D" type="Sprite2D" parent="Floor"]
+texture = ExtResource("2_17u50")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+position = Vector2(-0.17991412, -0.81012654)
+shape = SubResource("RectangleShape2D_ecaj0")
+
+[node name="Spawner" parent="." instance=ExtResource("3_nxvth")]
+position = Vector2(87, 402)
+limit = 5
+spawn_target = "res://enemy_stuff/zombie.tscn"
+
+[node name="Player" parent="." instance=ExtResource("4_rw8n8")]
+position = Vector2(601, 470)

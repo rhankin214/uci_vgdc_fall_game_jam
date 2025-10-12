@@ -43,4 +43,3 @@ func _process(delta: float) -> void:
 		if(position.y > player_pos.y + 600):
 			swoop_velocity.y *= -1
 	time_elapsed += delta
-	_animate();
