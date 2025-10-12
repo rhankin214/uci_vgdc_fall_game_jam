@@ -45,11 +45,22 @@ size_flags_vertical = 0
 theme = SubResource("Theme_p3fck")
 text = "Start"
 
+[node name="Information" type="Button" parent="TitleScreen"]
+custom_minimum_size = Vector2(200, 75)
+offset_left = 366.0
+offset_top = 490.0
+offset_right = 566.0
+offset_bottom = 565.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme = SubResource("Theme_p3fck")
+text = "Information"
+
 [node name="QuitButton" type="Button" parent="TitleScreen"]
 custom_minimum_size = Vector2(200, 75)
-offset_left = 476.0
+offset_left = 586.0
 offset_top = 490.0
-offset_right = 676.0
+offset_right = 786.0
 offset_bottom = 565.0
 theme = SubResource("Theme_p3fck")
 text = "Quit"
@@ -156,12 +167,88 @@ offset_left = -40.0
 offset_bottom = 40.0
 grow_horizontal = 0
 
+[node name="Label" type="Label" parent="ControlMenu/ColorRect"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_right = 490.0
+offset_bottom = 570.0
+theme_override_font_sizes/font_size = 40
+text = "Controls"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="ControlMenu/ColorRect"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_right = 490.0
+offset_bottom = 570.0
+theme_override_font_sizes/font_size = 20
+text = "
+
+
+A / Left Arrow    :    Left
+D / Right Arrrow    :    Right
+W / Space / Up Arrow    :    Jump
+E    :    Throw Explosive Bottle
+Q    :    Drink Speed Bottle"
+
+[node name="InformationMenu" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="InformationMenu"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 331.0
+offset_top = 39.0
+offset_right = -331.0
+offset_bottom = -39.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="InformationMenu/ColorRect"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="Label" type="Label" parent="InformationMenu/ColorRect"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_right = 490.0
+offset_bottom = 570.0
+theme_override_font_sizes/font_size = 40
+text = "Information
+"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="InformationMenu/ColorRect"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_right = 490.0
+offset_bottom = 570.0
+theme_override_font_sizes/font_size = 20
+text = "
+
+
+Made for the UCI VGDC Fall 2025 Game Jam
+Time frame: 48 Hours
+Theme: BEYOND THE GRAVE
+
+Game: Pronounced Dead
+
+Team:
+"
+
 [connection signal="pressed" from="TitleScreen/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="TitleScreen/Information" to="." method="_on_information_pressed"]
 [connection signal="pressed" from="TitleScreen/QuitButton" to="." method="_on_quit_button_pressed"]
 [connection signal="pressed" from="TitleScreen/ControlsButton" to="." method="_on_controls_button_pressed"]
 [connection signal="pressed" from="DeathScreen/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
 [connection signal="pressed" from="DeathScreen/RetryButton" to="." method="_on_retry_button_pressed"]
 [connection signal="pressed" from="PauseMenu/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
-[connection signal="pressed" from="PauseMenu/RetryButton" to="." method="_on_main_menu_button_pressed"]
 [connection signal="pressed" from="PauseMenu/RetryButton" to="." method="_on_retry_button_pressed"]
 [connection signal="pressed" from="ControlMenu/ColorRect/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="InformationMenu/ColorRect/Button" to="." method="_on_button_pressed"]
