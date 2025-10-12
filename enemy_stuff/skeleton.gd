@@ -10,7 +10,8 @@ var lungeDir:int = false
 
 func _ready() -> void:
 	time_elapsed = 0;
-	sprite = $Sprite2D;
+	sprite = $AnimatedSprite2D;
+	sprite.play()
 	player_in_range = false;
 	lunging = false;
 
