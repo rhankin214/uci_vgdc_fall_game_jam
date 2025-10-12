@@ -45,10 +45,7 @@ func _physics_process(delta: float) -> void:
 		direction = 1 * sign(transform.x.x)
 		
 	if direction:
-		if throwing:
-			velocity.x = 0
-		else:
-			velocity.x = move_toward(velocity.x, SPEED * direction, acceleration)
+		velocity.x = move_toward(velocity.x, SPEED * direction, acceleration)
 	else:
 		velocity.x = move_toward(velocity.x, 0, acceleration)
 
