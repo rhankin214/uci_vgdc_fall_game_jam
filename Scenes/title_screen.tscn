@@ -1,10 +1,13 @@
-[gd_scene load_steps=3 format=3 uid="uid://mdsv8rknwgdw"]
+[gd_scene load_steps=4 format=3 uid="uid://mdsv8rknwgdw"]
 
-[ext_resource type="Script" uid="uid://ctrrs0g3o2i60" path="res://Scripts/title_screen.gd" id="1_klylv"]
+[ext_resource type="Script" uid="uid://ctrrs0g3o2i60" path="res://scripts/title_screen.gd" id="1_fgkus"]
 
 [sub_resource type="Theme" id="Theme_p3fck"]
 
+[sub_resource type="Theme" id="Theme_4gxqj"]
+
 [node name="GameUI" type="Control"]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,7 +16,7 @@ offset_top = 2.0
 offset_bottom = 2.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_klylv")
+script = ExtResource("1_fgkus")
 
 [node name="TitleScreen" type="CanvasLayer" parent="."]
 
@@ -74,6 +77,42 @@ offset_bottom = 475.0
 theme = SubResource("Theme_p3fck")
 text = "Controls"
 
+[node name="PauseMenu" type="CanvasLayer" parent="."]
+process_mode = 3
+visible = false
+
+[node name="Label" type="Label" parent="PauseMenu"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -188.5
+offset_top = 170.0
+offset_right = 188.5
+offset_bottom = 280.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 80
+text = "PAUSED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenuButton" type="Button" parent="PauseMenu"]
+custom_minimum_size = Vector2(200, 75)
+offset_left = 476.0
+offset_top = 490.0
+offset_right = 676.0
+offset_bottom = 565.0
+theme = SubResource("Theme_4gxqj")
+text = "Main Menu"
+
+[node name="RetryButton" type="Button" parent="PauseMenu"]
+custom_minimum_size = Vector2(200, 75)
+offset_left = 476.0
+offset_top = 400.0
+offset_right = 676.0
+offset_bottom = 475.0
+theme = SubResource("Theme_4gxqj")
+text = "Retry"
+
 [node name="DeathMenu" type="CanvasLayer" parent="."]
 visible = false
 
@@ -101,41 +140,6 @@ theme = SubResource("Theme_p3fck")
 text = "Main Menu"
 
 [node name="RetryButton" type="Button" parent="DeathMenu"]
-custom_minimum_size = Vector2(200, 75)
-offset_left = 476.0
-offset_top = 400.0
-offset_right = 676.0
-offset_bottom = 475.0
-theme = SubResource("Theme_p3fck")
-text = "Retry"
-
-[node name="PauseMenu" type="CanvasLayer" parent="."]
-visible = false
-
-[node name="Label" type="Label" parent="PauseMenu"]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -188.5
-offset_top = 170.0
-offset_right = 188.5
-offset_bottom = 280.0
-grow_horizontal = 2
-theme_override_font_sizes/font_size = 80
-text = "PAUSED"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="MainMenuButton" type="Button" parent="PauseMenu"]
-custom_minimum_size = Vector2(200, 75)
-offset_left = 476.0
-offset_top = 490.0
-offset_right = 676.0
-offset_bottom = 565.0
-theme = SubResource("Theme_p3fck")
-text = "Main Menu"
-
-[node name="RetryButton" type="Button" parent="PauseMenu"]
 custom_minimum_size = Vector2(200, 75)
 offset_left = 476.0
 offset_top = 400.0
@@ -217,8 +221,9 @@ text = "
 A / Left Arrow    :    Left
 D / Right Arrrow    :    Right
 W / Space / Up Arrow    :    Jump
+Shift    :    Auto-run
 E    :    Throw Explosive Bottle
-Q    :    Drink Speed Bottle"
+R    :    Drink Speed Bottle"
 
 [node name="InformationMenu" type="CanvasLayer" parent="."]
 visible = false
@@ -283,8 +288,6 @@ Rocky Hankin"
 [connection signal="pressed" from="TitleScreen/ControlsButton" to="." method="_on_controls_button_pressed"]
 [connection signal="pressed" from="DeathMenu/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
 [connection signal="pressed" from="DeathMenu/RetryButton" to="." method="_on_retry_button_pressed"]
-[connection signal="pressed" from="PauseMenu/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
-[connection signal="pressed" from="PauseMenu/RetryButton" to="." method="_on_retry_button_pressed"]
 [connection signal="pressed" from="WinMenu/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
 [connection signal="pressed" from="ControlMenu/ColorRect/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="InformationMenu/ColorRect/Button" to="." method="_on_button_pressed"]

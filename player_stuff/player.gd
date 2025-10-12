@@ -18,10 +18,6 @@ var acceleration: = 100
 var attacking = false
 var throwing = false
 
-var audioPlayers = {
-	"whoosh": $AudioPlayers/Whoosh
-}
-
 func _ready() -> void:
 	$coyote_timer.wait_time = coyote_frames / 60.0
 	SPEED = DEFAULT_SPEED
@@ -76,6 +72,7 @@ func _input(_event: InputEvent) -> void:
 	
 	if Input.is_action_just_pressed("attack"):
 		attacking = true
+		$AudioPlayers/SwordSwing.play()
 		current_state = State.ATTACK
 		await $AnimationPlayer.animation_finished
 		attacking = false

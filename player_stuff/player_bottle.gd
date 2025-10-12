@@ -26,6 +26,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 	if not body.is_in_group("player"):
 		set_physics_process(false)
 		$Sprite2D.hide()
+		$AudioShatter.play()
 		$area_of_effect/CollisionShape2D.set_deferred("disabled", false)
 		$"AOE Timer".start()
 		$bottle_explosion.emitting = true
