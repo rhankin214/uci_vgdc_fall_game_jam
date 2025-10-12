@@ -1,8 +1,9 @@
-[gd_scene load_steps=12 format=4 uid="uid://vidoqgdea17h"]
+[gd_scene load_steps=13 format=4 uid="uid://vidoqgdea17h"]
 
 [ext_resource type="Script" uid="uid://t5m7yfvxtdbb" path="res://levels/level_parts/background.gd" id="1_avukc"]
 [ext_resource type="PackedScene" uid="uid://efwsmhnrfhhn" path="res://levels/level_parts/background.tscn" id="2_00rkb"]
 [ext_resource type="Texture2D" uid="uid://dpkulvjkt6jtr" path="res://assets/cave/dirt_tileset.png" id="2_avi6l"]
+[ext_resource type="PackedScene" uid="uid://cv86k20rr48cs" path="res://levels/level_parts/bg_music.tscn" id="2_yuajj"]
 [ext_resource type="Texture2D" uid="uid://4mvyntt3aklb" path="res://assets/cave/cave_3.png" id="3_avi6l"]
 [ext_resource type="Texture2D" uid="uid://b117pp0ofmowm" path="res://assets/cave/cave_2.png" id="4_36rrd"]
 [ext_resource type="Texture2D" uid="uid://wj45rbokbxd" path="res://assets/cave/cave_1.png" id="5_yuajj"]
@@ -52,9 +53,12 @@ sources/0 = SubResource("TileSetAtlasSource_36rrd")
 [node name="LevelCave" type="Node2D"]
 script = ExtResource("1_avukc")
 
+[node name="BGMusic" parent="." instance=ExtResource("2_yuajj")]
+level_no = 1
+
 [node name="Background" parent="." instance=ExtResource("2_00rkb")]
 position = Vector2(70, 449)
-scale = Vector2(1.1, 1.1)
+scale = Vector2(3, 3)
 level_length = 7500.0
 sprites = Array[CompressedTexture2D]([ExtResource("3_avi6l"), ExtResource("4_36rrd"), ExtResource("5_yuajj"), ExtResource("6_eh74g")])
 max_offsets = Array[float]([100.0, 75.0, 50.0, 25.0])
