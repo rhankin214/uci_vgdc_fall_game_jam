@@ -23,8 +23,7 @@ func _process(delta: float) -> void:
 		if(abs(player_pos.x - position.x) <= 200 && (player_pos.y > position.y) && cool_down_timer >= cool_down):
 			starting_height = position.y
 			swooping = true;
-			distance_to_swoop.y = player_pos.y - position.y # positive value
-			distance_to_swoop.x = player_pos.x - position.x 
+			distance_to_swoop = player_pos - position 
 			
 			swoop_duration = abs(distance_to_swoop.x/swoop_velocity.x)
 			swoop_velocity.y = distance_to_swoop.y*2/swoop_duration
