@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=4 uid="uid://bogu8hyvxd2i2"]
+[gd_scene load_steps=17 format=4 uid="uid://bogu8hyvxd2i2"]
 
 [ext_resource type="Texture2D" uid="uid://bqpxtp4xfebly" path="res://assets/cave/cave_back.png" id="1_bl24s"]
 [ext_resource type="Script" uid="uid://pykrl1ndkr7m" path="res://cutscene.gd" id="1_p30sb"]
@@ -6,10 +6,12 @@
 [ext_resource type="Texture2D" uid="uid://bs5thhpa1jm5q" path="res://player_stuff/PlagueDoctor.png" id="3_p30sb"]
 [ext_resource type="Texture2D" uid="uid://dpkulvjkt6jtr" path="res://assets/cave/dirt_tileset.png" id="4_53jq0"]
 [ext_resource type="Texture2D" uid="uid://cjjkls2230u6b" path="res://player_stuff/player_jump_spritesheet.png" id="4_u4yv4"]
+[ext_resource type="Texture2D" uid="uid://cbmlmmdbm0jjp" path="res://enemy_stuff/ghost_spritesheet.png" id="7_3q24f"]
+[ext_resource type="AudioStream" uid="uid://cplfa0h6w53ve" path="res://player_stuff/evil_laugh.wav" id="8_8ye5a"]
 
 [sub_resource type="Animation" id="Animation_3q24f"]
 resource_name = "Intro_cutscene"
-length = 22.0
+length = 20.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -77,10 +79,10 @@ tracks/5/path = NodePath("CanvasLayer/Panel/Label:text")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(1.24, 3.5, 5.7, 8.2, 15.3),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"times": PackedFloat32Array(1.24, 3.5, 5.7, 8.2, 11.018048, 15.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": ["Ghosts", "Ghosts", "Doctor", "Ghosts", "Doctor"]
+"values": ["Ghosts", "Ghosts", "Doctor", "Ghosts", "Doctor", "Doctor"]
 }
 tracks/6/type = "value"
 tracks/6/imported = false
@@ -167,8 +169,8 @@ tracks/12/path = NodePath(".")
 tracks/12/interp = 1
 tracks/12/loop_wrap = true
 tracks/12/keys = {
-"times": PackedFloat32Array(3.2217567, 5.4350224, 7.655708, 10.132941, 12.946681),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"times": PackedFloat32Array(3.2217567, 5.4350224, 7.655708, 10.132941, 12.946681, 19.966667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "values": [{
 "args": [],
 "method": &"pause"
@@ -184,7 +186,70 @@ tracks/12/keys = {
 }, {
 "args": [],
 "method": &"pause"
+}, {
+"args": [],
+"method": &"change_scene"
 }]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("AudioStreamPlayer2D:playing")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(13.021297),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("characters/Sprite2D2:self_modulate")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 12.432366, 12.987645),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("characters/Sprite2D3:self_modulate")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0, 12.432366, 12.987645),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("characters/Sprite2D4:self_modulate")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 12.432366, 12.987645),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("characters/Sprite2D5:self_modulate")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 12.432366, 12.987645),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_8ye5a"]
@@ -334,6 +399,66 @@ tracks/11/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
 }
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("AudioStreamPlayer2D:playing")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("characters/Sprite2D2:self_modulate")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("characters/Sprite2D3:self_modulate")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("characters/Sprite2D4:self_modulate")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("characters/Sprite2D5:self_modulate")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_qcoa3"]
 _data = {
@@ -364,6 +489,12 @@ texture_region_size = Vector2i(128, 128)
 tile_size = Vector2i(128, 128)
 sources/1 = SubResource("TileSetAtlasSource_p30sb")
 
+[sub_resource type="Theme" id="Theme_8ye5a"]
+default_font_size = 25
+
+[sub_resource type="Theme" id="Theme_3q24f"]
+default_font_size = 50
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_bl24s"]
 atlas = ExtResource("4_53jq0")
 region = Rect2(126.1667, -4.054199, 130.45134, 331.76514)
@@ -387,13 +518,6 @@ autoplay = "Intro_cutscene"
 tile_map_data = PackedByteArray("AAABAAAAAQABAAAAAAACAAAAAQABAAAAAAADAAAAAQABAAAAAAAGAAAAAQABAAAAAAAHAAAAAQABAAAAAAAIAAAAAQABAAAAAAAJAAAAAQABAAAAAAD6/wAAAQABAAAAAAD7/wAAAQABAAAAAAD8/wAAAQABAAAAAAD9/wAAAQABAAAAAAD+/wAAAQABAAAAAAD//wAAAQABAAAAAAAAAAAAAQABAAAAAAAKAAAAAQABAAAAAAALAAAAAQABAAAAAAAMAAAAAQABAAAAAAANAAAAAQABAAAAAAAOAAAAAQABAAAAAAAPAAAAAQABAAAAAAD5/wAAAQAAAAAAAAAQAAAAAQACAAAAAAD5/wEAAQAAAAEAAAD5/wIAAQAAAAEAAAD5/wMAAQAAAAEAAAD5/wQAAQAAAAEAAAD6/wEAAQABAAEAAAD6/wIAAQABAAEAAAD6/wMAAQABAAEAAAD6/wQAAQABAAEAAAD7/wEAAQABAAEAAAD7/wIAAQABAAEAAAD7/wMAAQABAAEAAAD7/wQAAQABAAEAAAD8/wEAAQABAAEAAAD8/wIAAQABAAEAAAD8/wMAAQABAAEAAAD8/wQAAQABAAEAAAD9/wEAAQABAAEAAAD9/wIAAQABAAEAAAD9/wMAAQABAAEAAAD9/wQAAQABAAEAAAD+/wEAAQABAAEAAAD+/wIAAQABAAEAAAD+/wMAAQABAAEAAAD+/wQAAQABAAEAAAD//wEAAQABAAEAAAD//wIAAQABAAEAAAD//wMAAQABAAEAAAD//wQAAQABAAEAAAAAAAEAAQABAAEAAAAAAAIAAQABAAEAAAAAAAMAAQABAAEAAAAAAAQAAQABAAEAAAABAAEAAQABAAEAAAABAAIAAQABAAEAAAABAAMAAQABAAEAAAABAAQAAQABAAEAAAACAAEAAQABAAEAAAACAAIAAQABAAEAAAACAAMAAQABAAEAAAACAAQAAQABAAEAAAADAAEAAQABAAEAAAADAAIAAQABAAEAAAADAAMAAQABAAEAAAADAAQAAQABAAEAAAAGAAEAAQABAAEAAAAGAAIAAQABAAEAAAAGAAMAAQABAAEAAAAGAAQAAQABAAEAAAAHAAEAAQABAAEAAAAHAAIAAQABAAEAAAAHAAMAAQABAAEAAAAHAAQAAQABAAEAAAAIAAEAAQABAAEAAAAIAAIAAQABAAEAAAAIAAMAAQABAAEAAAAIAAQAAQABAAEAAAAJAAEAAQABAAEAAAAJAAIAAQABAAEAAAAJAAMAAQABAAEAAAAJAAQAAQABAAEAAAAKAAEAAQABAAEAAAAKAAIAAQABAAEAAAAKAAMAAQABAAEAAAAKAAQAAQABAAEAAAALAAEAAQABAAEAAAALAAIAAQABAAEAAAALAAMAAQABAAEAAAALAAQAAQABAAEAAAAMAAEAAQABAAEAAAAMAAIAAQABAAEAAAAMAAMAAQABAAEAAAAMAAQAAQABAAEAAAANAAEAAQABAAEAAAANAAIAAQABAAEAAAANAAMAAQABAAEAAAANAAQAAQABAAEAAAAOAAEAAQABAAEAAAAOAAIAAQABAAEAAAAOAAMAAQABAAEAAAAOAAQAAQABAAEAAAAPAAEAAQABAAEAAAAPAAIAAQABAAEAAAAPAAMAAQABAAEAAAAPAAQAAQABAAEAAAAQAAEAAQACAAEAAAAQAAIAAQACAAEAAAAQAAMAAQACAAEAAAAQAAQAAQACAAEAAAA=")
 tile_set = SubResource("TileSet_vi1t0")
 
-[node name="characters" type="Node2D" parent="."]
-
-[node name="Sprite2D" type="Sprite2D" parent="characters"]
-position = Vector2(-24, -79)
-scale = Vector2(0.244, 0.244)
-texture = ExtResource("3_p30sb")
-
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(640, -22)
 
@@ -412,6 +536,7 @@ offset_left = 2.0
 offset_top = 2.0
 offset_right = 1151.0
 offset_bottom = 25.0
+theme = SubResource("Theme_8ye5a")
 text = "Ghosts"
 
 [node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/Panel"]
@@ -420,6 +545,7 @@ offset_left = 2.0
 offset_top = 21.0
 offset_right = 1151.0
 offset_bottom = 119.0
+theme = SubResource("Theme_3q24f")
 text = "DOCTOR
 "
 scroll_active = false
@@ -442,3 +568,44 @@ texture = SubResource("AtlasTexture_bl24s")
 [node name="Sprite2D3" type="Sprite2D" parent="Node2D"]
 
 [node name="Sprite2D4" type="Sprite2D" parent="Node2D"]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_8ye5a")
+volume_db = 5.0
+
+[node name="characters" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="characters"]
+position = Vector2(-24, -79)
+scale = Vector2(0.244, 0.244)
+texture = ExtResource("3_p30sb")
+
+[node name="Sprite2D2" type="Sprite2D" parent="characters"]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(151, -78)
+scale = Vector2(0.49503967, 0.4950397)
+texture = ExtResource("7_3q24f")
+hframes = 4
+
+[node name="Sprite2D3" type="Sprite2D" parent="characters"]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(373.00003, -90)
+scale = Vector2(0.49503967, 0.4950397)
+texture = ExtResource("7_3q24f")
+hframes = 4
+
+[node name="Sprite2D4" type="Sprite2D" parent="characters"]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(896.0001, -92)
+scale = Vector2(0.49503967, 0.4950397)
+texture = ExtResource("7_3q24f")
+flip_h = true
+hframes = 4
+
+[node name="Sprite2D5" type="Sprite2D" parent="characters"]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(1082, -99.00001)
+scale = Vector2(0.49503967, 0.4950397)
+texture = ExtResource("7_3q24f")
+flip_h = true
+hframes = 4
