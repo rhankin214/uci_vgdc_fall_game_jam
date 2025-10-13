@@ -11,4 +11,5 @@ func pause():
 		animation_player.pause()
 
 func change_scene():
+	get_tree().change_scene_to_file("res://levels/level_hell.tscn")
 	pass
