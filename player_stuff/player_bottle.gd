@@ -33,8 +33,10 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 
 
 func _on_area_of_effect_body_entered(body: Node2D) -> void:
-	if body.name == "Enemy":
-			body._enemy_death()
+	print(body.name)
+	if body.name.begins_with("Enemy"):
+		print("hit")
+		body._enemy_death()
 
 
 func _on_aoe_timer_timeout() -> void:
