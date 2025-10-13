@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=4 uid="uid://davb14uymiolv"]
+[gd_scene load_steps=16 format=4 uid="uid://davb14uymiolv"]
 
 [ext_resource type="PackedScene" uid="uid://cv86k20rr48cs" path="res://levels/level_parts/bg_music.tscn" id="1_78ykd"]
 [ext_resource type="Texture2D" uid="uid://icrtc36po47e" path="res://assets/mausoleum/mausoleum_tiles.png" id="1_kbc1h"]
@@ -6,7 +6,10 @@
 [ext_resource type="PackedScene" uid="uid://dnf3m6hluus15" path="res://enemy_stuff/Skeleton.tscn" id="4_lbr4n"]
 [ext_resource type="PackedScene" uid="uid://bap0cqqiho7lr" path="res://enemy_stuff/Spawner.tscn" id="5_0rrwr"]
 [ext_resource type="PackedScene" uid="uid://b5rwhddtt3sq" path="res://enemy_stuff/ghost.tscn" id="6_kt788"]
-[ext_resource type="PackedScene" path="res://levels/level_parts/goal.tscn" id="7_1v81e"]
+[ext_resource type="PackedScene" uid="uid://b7jros851r8cl" path="res://levels/level_parts/goal.tscn" id="7_1v81e"]
+[ext_resource type="Script" uid="uid://bqo2p23hs8jc5" path="res://Scripts/menu_script.gd" id="12_hg5ol"]
+[ext_resource type="FontFile" uid="uid://xb2gvg2nmrfr" path="res://assets/fonts/silian-calligraphy-light-personal-regular.otf" id="13_a18r0"]
+[ext_resource type="FontFile" uid="uid://bgafsvqcrekxk" path="res://assets/fonts/lackluster-demo.ttf" id="14_0d5in"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lbr4n"]
 texture = ExtResource("1_kbc1h")
@@ -49,6 +52,10 @@ sources/0 = SubResource("TileSetAtlasSource_lbr4n")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kt788"]
 size = Vector2(278, 657.5)
+
+[sub_resource type="Theme" id="Theme_poixe"]
+
+[sub_resource type="Theme" id="Theme_h86pf"]
 
 [node name="LevelMausoleum" type="Node2D"]
 
@@ -134,3 +141,94 @@ shape = SubResource("RectangleShape2D_kt788")
 [node name="Goal" parent="." instance=ExtResource("7_1v81e")]
 position = Vector2(22267, 499)
 scale = Vector2(1.12, 1.12)
+
+[node name="Control" type="Control" parent="."]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("12_hg5ol")
+
+[node name="PauseMenu" type="CanvasLayer" parent="Control"]
+process_mode = 3
+visible = false
+
+[node name="Label" type="Label" parent="Control/PauseMenu"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -188.5
+offset_top = 170.0
+offset_right = 188.5
+offset_bottom = 280.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("13_a18r0")
+theme_override_font_sizes/font_size = 80
+text = "PAUSED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenuButton" type="Button" parent="Control/PauseMenu"]
+custom_minimum_size = Vector2(200, 75)
+offset_left = 476.0
+offset_top = 490.0
+offset_right = 676.0
+offset_bottom = 565.0
+theme = SubResource("Theme_poixe")
+theme_override_fonts/font = ExtResource("13_a18r0")
+text = "Main Menu"
+
+[node name="RetryButton" type="Button" parent="Control/PauseMenu"]
+custom_minimum_size = Vector2(200, 75)
+offset_left = 476.0
+offset_top = 400.0
+offset_right = 676.0
+offset_bottom = 475.0
+theme = SubResource("Theme_poixe")
+theme_override_fonts/font = ExtResource("13_a18r0")
+text = "Retry"
+
+[node name="DeathMenu" type="CanvasLayer" parent="Control"]
+visible = false
+
+[node name="Label" type="Label" parent="Control/DeathMenu"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -188.5
+offset_top = 170.0
+offset_right = 188.5
+offset_bottom = 280.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("14_0d5in")
+theme_override_font_sizes/font_size = 80
+text = "YOU DIED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenuButton" type="Button" parent="Control/DeathMenu"]
+custom_minimum_size = Vector2(200, 75)
+offset_left = 476.0
+offset_top = 490.0
+offset_right = 676.0
+offset_bottom = 565.0
+theme = SubResource("Theme_h86pf")
+theme_override_fonts/font = ExtResource("13_a18r0")
+text = "Main Menu"
+
+[node name="RetryButton" type="Button" parent="Control/DeathMenu"]
+custom_minimum_size = Vector2(200, 75)
+offset_left = 476.0
+offset_top = 400.0
+offset_right = 676.0
+offset_bottom = 475.0
+theme = SubResource("Theme_h86pf")
+theme_override_fonts/font = ExtResource("13_a18r0")
+text = "Retry"
+
+[connection signal="died" from="Player" to="Control" method="_on_player_died"]
+[connection signal="pressed" from="Control/PauseMenu/MainMenuButton" to="Control" method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="Control/PauseMenu/RetryButton" to="Control" method="_on_retry_button_pressed"]
+[connection signal="pressed" from="Control/DeathMenu/MainMenuButton" to="Control" method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="Control/DeathMenu/RetryButton" to="Control" method="_on_retry_button_pressed"]

@@ -21,4 +21,8 @@ func _physics_process(delta: float) -> void:
 			menu.visible = true
 
 func _on_player_died() -> void:
+	for enemy in get_tree().root.get_children():
+		if (enemy.name.begins_with("Enemy")):
+			enemy.queue_free()
+	get_tree().paused = true
 	$DeathMenu.visible = true
