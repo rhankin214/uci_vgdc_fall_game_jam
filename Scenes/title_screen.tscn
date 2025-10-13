@@ -104,7 +104,7 @@ offset_top = 170.0
 offset_right = 188.5
 offset_bottom = 280.0
 grow_horizontal = 2
-theme_override_fonts/font = ExtResource("3_twnyg")
+theme_override_fonts/font = ExtResource("1_4gxqj")
 theme_override_font_sizes/font_size = 80
 text = "PAUSED"
 horizontal_alignment = 1
@@ -117,7 +117,7 @@ offset_top = 490.0
 offset_right = 676.0
 offset_bottom = 565.0
 theme = SubResource("Theme_4gxqj")
-theme_override_fonts/font = ExtResource("3_twnyg")
+theme_override_fonts/font = ExtResource("1_4gxqj")
 text = "Main Menu"
 
 [node name="RetryButton" type="Button" parent="PauseMenu"]
@@ -127,7 +127,7 @@ offset_top = 400.0
 offset_right = 676.0
 offset_bottom = 475.0
 theme = SubResource("Theme_4gxqj")
-theme_override_fonts/font = ExtResource("3_twnyg")
+theme_override_fonts/font = ExtResource("1_4gxqj")
 text = "Retry"
 
 [node name="DeathMenu" type="CanvasLayer" parent="."]
@@ -142,11 +142,12 @@ offset_top = 170.0
 offset_right = 188.5
 offset_bottom = 280.0
 grow_horizontal = 2
-theme_override_fonts/font = ExtResource("1_4gxqj")
+theme_override_fonts/font = ExtResource("3_twnyg")
 theme_override_font_sizes/font_size = 80
 text = "YOU DIED"
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="MainMenuButton" type="Button" parent="DeathMenu"]
 custom_minimum_size = Vector2(200, 75)
@@ -155,8 +156,9 @@ offset_top = 490.0
 offset_right = 676.0
 offset_bottom = 565.0
 theme = SubResource("Theme_p3fck")
-theme_override_fonts/font = ExtResource("3_twnyg")
+theme_override_fonts/font = ExtResource("1_4gxqj")
 text = "Main Menu"
+metadata/_edit_use_anchors_ = true
 
 [node name="RetryButton" type="Button" parent="DeathMenu"]
 custom_minimum_size = Vector2(200, 75)
@@ -165,8 +167,9 @@ offset_top = 400.0
 offset_right = 676.0
 offset_bottom = 475.0
 theme = SubResource("Theme_p3fck")
-theme_override_fonts/font = ExtResource("3_twnyg")
+theme_override_fonts/font = ExtResource("1_4gxqj")
 text = "Retry"
+metadata/_edit_use_anchors_ = true
 
 [node name="WinMenu" type="CanvasLayer" parent="."]
 visible = false

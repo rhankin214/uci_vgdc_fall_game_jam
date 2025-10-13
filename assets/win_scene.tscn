@@ -1,0 +1,44 @@
+[gd_scene load_steps=5 format=3 uid="uid://bgj80rj8po37y"]
+
+[ext_resource type="Texture2D" uid="uid://0qhl3ttcjjhd" path="res://assets/Win_Screen.png" id="1_ft5sk"]
+[ext_resource type="Script" uid="uid://c4bfymq6j6a4p" path="res://assets/win_scene.gd" id="1_p1vh0"]
+[ext_resource type="FontFile" uid="uid://bgafsvqcrekxk" path="res://assets/fonts/lackluster-demo.ttf" id="2_7vual"]
+[ext_resource type="FontFile" uid="uid://xb2gvg2nmrfr" path="res://assets/fonts/silian-calligraphy-light-personal-regular.otf" id="4_3vtyv"]
+
+[node name="WinScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_p1vh0")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(575, 323)
+scale = Vector2(0.88271606, 1.1215278)
+texture = ExtResource("1_ft5sk")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 339.0
+offset_top = 100.0
+offset_right = 947.0
+offset_bottom = 187.0
+theme_override_fonts/font = ExtResource("2_7vual")
+theme_override_font_sizes/font_size = 39
+text = "Congratulations, You are no longer pronounced dead!"
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 489.0
+offset_top = 293.0
+offset_right = 689.0
+offset_bottom = 393.0
+theme_override_fonts/font = ExtResource("4_3vtyv")
+theme_override_font_sizes/font_size = 16
+text = "main menu"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
