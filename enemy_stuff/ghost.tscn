@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cbmlmmdbm0jjp" path="res://enemy_stuff/ghost_spritesheet.png" id="3_54l1u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_54l1u"]
-size = Vector2(31.528065, 42.120026)
+size = Vector2(41.229008, 47.301514)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_54l1u"]
 atlas = ExtResource("3_54l1u")
@@ -44,10 +44,11 @@ animations = [{
 }]
 
 [node name="Enemy" instance=ExtResource("1_grhbm")]
+collision_layer = 3
 script = ExtResource("2_wujrf")
+swoop_velocity = Vector2(200, 300)
 num_frames = 4
 walk_speed = 100.0
-swoop_velocity = Vector2(200, 300)
 
 [node name="area" parent="." index="0"]
 position = Vector2(3.6378539, -2.9248075)

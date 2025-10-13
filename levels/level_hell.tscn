@@ -172,6 +172,7 @@ scale = Vector2(1, 1)
 position = Vector2(31233, -1933)
 scale = Vector2(1.12, 1.12)
 
+[connection signal="died" from="Player" to="Control" method="_on_player_died"]
 [connection signal="pressed" from="Control/PauseMenu/MainMenuButton" to="Control" method="_on_main_menu_button_pressed"]
 [connection signal="pressed" from="Control/PauseMenu/RetryButton" to="Control" method="_on_retry_button_pressed"]
 [connection signal="pressed" from="Control/DeathMenu/MainMenuButton" to="Control" method="_on_main_menu_button_pressed"]
