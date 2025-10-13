@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=4 uid="uid://davb14uymiolv"]
+[gd_scene load_steps=11 format=4 uid="uid://davb14uymiolv"]
 
 [ext_resource type="PackedScene" uid="uid://cv86k20rr48cs" path="res://levels/level_parts/bg_music.tscn" id="1_78ykd"]
 [ext_resource type="Texture2D" uid="uid://icrtc36po47e" path="res://assets/mausoleum/mausoleum_tiles.png" id="1_kbc1h"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dnf3m6hluus15" path="res://enemy_stuff/Skeleton.tscn" id="4_lbr4n"]
 [ext_resource type="PackedScene" uid="uid://bap0cqqiho7lr" path="res://enemy_stuff/Spawner.tscn" id="5_0rrwr"]
 [ext_resource type="PackedScene" uid="uid://b5rwhddtt3sq" path="res://enemy_stuff/ghost.tscn" id="6_kt788"]
+[ext_resource type="PackedScene" path="res://levels/level_parts/goal.tscn" id="7_1v81e"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lbr4n"]
 texture = ExtResource("1_kbc1h")
@@ -129,3 +130,7 @@ collision_mask = 128
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
 position = Vector2(20487, 315)
 shape = SubResource("RectangleShape2D_kt788")
+
+[node name="Goal" parent="." instance=ExtResource("7_1v81e")]
+position = Vector2(22267, 499)
+scale = Vector2(1.12, 1.12)
