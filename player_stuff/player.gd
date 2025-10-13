@@ -4,6 +4,8 @@ extends CharacterBody2D
 @export var JUMP_VELOCITY = -750.0
 @export var speed_num = 1
 @export var tnt_num = 1
+@export var kill_height = 10000
+signal died
 
 enum State{IDLE, WALK, JUMP, DOWN, ATTACK, THROW, LANDING}
 var current_state: State = State.IDLE
@@ -21,8 +23,18 @@ var throwing = false
 func _ready() -> void:
 	$coyote_timer.wait_time = coyote_frames / 60.0
 	SPEED = DEFAULT_SPEED
-	
+
+func kill():
+	died.emit()
+	visible = false
+
 func _physics_process(delta: float) -> void:
+	if (!visible):
+		return
+	
+	if position.y > kill_height:
+		kill()
+	
 	# Add the gravity.
 	if current_state == State.JUMP:
 		velocity += get_gravity() * delta * 1.1
@@ -166,3 +178,8 @@ func _on_speed_timer_timeout() -> void:
 
 func _on_coyote_timer_timeout() -> void:
 	coyote = false
+
+func _on_collision_body_entered(body: Node2D) -> void:
+	print(body.name)
+	if body.name.begins_with("Enemy"):
+		kill()
