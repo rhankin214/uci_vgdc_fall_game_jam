@@ -1,16 +1,19 @@
-[gd_scene load_steps=14 format=4 uid="uid://vidoqgdea17h"]
+[gd_scene load_steps=19 format=4 uid="uid://t8se0nre77t7"]
 
 [ext_resource type="Script" uid="uid://t5m7yfvxtdbb" path="res://levels/level_parts/background.gd" id="1_avukc"]
 [ext_resource type="PackedScene" uid="uid://efwsmhnrfhhn" path="res://levels/level_parts/background.tscn" id="2_00rkb"]
 [ext_resource type="Texture2D" uid="uid://dpkulvjkt6jtr" path="res://assets/cave/dirt_tileset.png" id="2_avi6l"]
-[ext_resource type="PackedScene" uid="uid://cv86k20rr48cs" path="res://levels/level_parts/bg_music.tscn" id="2_yuajj"]
+[ext_resource type="PackedScene" path="res://levels/level_parts/bg_music.tscn" id="2_yuajj"]
 [ext_resource type="Texture2D" uid="uid://4mvyntt3aklb" path="res://assets/cave/cave_3.png" id="3_avi6l"]
 [ext_resource type="Texture2D" uid="uid://b117pp0ofmowm" path="res://assets/cave/cave_2.png" id="4_36rrd"]
 [ext_resource type="Texture2D" uid="uid://wj45rbokbxd" path="res://assets/cave/cave_1.png" id="5_yuajj"]
 [ext_resource type="Texture2D" uid="uid://bqpxtp4xfebly" path="res://assets/cave/cave_back.png" id="6_eh74g"]
 [ext_resource type="PackedScene" uid="uid://cfxuvnrbowey6" path="res://player_stuff/player.tscn" id="7_00rkb"]
 [ext_resource type="PackedScene" uid="uid://dnf3m6hluus15" path="res://enemy_stuff/Skeleton.tscn" id="9_36rrd"]
-[ext_resource type="PackedScene" uid="uid://b7jros851r8cl" path="res://levels/level_parts/goal.tscn" id="11_eh74g"]
+[ext_resource type="PackedScene" path="res://levels/level_parts/goal.tscn" id="11_eh74g"]
+[ext_resource type="Script" uid="uid://bqo2p23hs8jc5" path="res://Scripts/menu_script.gd" id="12_73evv"]
+[ext_resource type="FontFile" uid="uid://xb2gvg2nmrfr" path="res://assets/fonts/silian-calligraphy-light-personal-regular.otf" id="13_0xc6k"]
+[ext_resource type="FontFile" uid="uid://bgafsvqcrekxk" path="res://assets/fonts/lackluster-demo.ttf" id="14_b6vjw"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_36rrd"]
 texture = ExtResource("2_avi6l")
@@ -50,6 +53,10 @@ texture_region_size = Vector2i(128, 128)
 tile_size = Vector2i(128, 128)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_36rrd")
+
+[sub_resource type="Theme" id="Theme_f4rm0"]
+
+[sub_resource type="Theme" id="Theme_7b05s"]
 
 [node name="LevelCave" type="Node2D"]
 script = ExtResource("1_avukc")
@@ -185,3 +192,93 @@ chase = false
 [node name="Goal" parent="." instance=ExtResource("11_eh74g")]
 position = Vector2(21731, -415)
 scale = Vector2(1.12, 1.12)
+
+[node name="Control" type="Control" parent="."]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("12_73evv")
+
+[node name="PauseMenu" type="CanvasLayer" parent="Control"]
+process_mode = 3
+visible = false
+
+[node name="Label" type="Label" parent="Control/PauseMenu"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -188.5
+offset_top = 170.0
+offset_right = 188.5
+offset_bottom = 280.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("13_0xc6k")
+theme_override_font_sizes/font_size = 80
+text = "PAUSED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenuButton" type="Button" parent="Control/PauseMenu"]
+custom_minimum_size = Vector2(200, 75)
+offset_left = 476.0
+offset_top = 490.0
+offset_right = 676.0
+offset_bottom = 565.0
+theme = SubResource("Theme_f4rm0")
+theme_override_fonts/font = ExtResource("13_0xc6k")
+text = "Main Menu"
+
+[node name="RetryButton" type="Button" parent="Control/PauseMenu"]
+custom_minimum_size = Vector2(200, 75)
+offset_left = 476.0
+offset_top = 400.0
+offset_right = 676.0
+offset_bottom = 475.0
+theme = SubResource("Theme_f4rm0")
+theme_override_fonts/font = ExtResource("13_0xc6k")
+text = "Retry"
+
+[node name="DeathMenu" type="CanvasLayer" parent="Control"]
+visible = false
+
+[node name="Label" type="Label" parent="Control/DeathMenu"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -188.5
+offset_top = 170.0
+offset_right = 188.5
+offset_bottom = 280.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("14_b6vjw")
+theme_override_font_sizes/font_size = 80
+text = "YOU DIED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenuButton" type="Button" parent="Control/DeathMenu"]
+custom_minimum_size = Vector2(200, 75)
+offset_left = 476.0
+offset_top = 490.0
+offset_right = 676.0
+offset_bottom = 565.0
+theme = SubResource("Theme_7b05s")
+theme_override_fonts/font = ExtResource("13_0xc6k")
+text = "Main Menu"
+
+[node name="RetryButton" type="Button" parent="Control/DeathMenu"]
+custom_minimum_size = Vector2(200, 75)
+offset_left = 476.0
+offset_top = 400.0
+offset_right = 676.0
+offset_bottom = 475.0
+theme = SubResource("Theme_7b05s")
+theme_override_fonts/font = ExtResource("13_0xc6k")
+text = "Retry"
+
+[connection signal="pressed" from="Control/PauseMenu/MainMenuButton" to="Control" method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="Control/PauseMenu/RetryButton" to="Control" method="_on_retry_button_pressed"]
+[connection signal="pressed" from="Control/DeathMenu/MainMenuButton" to="Control" method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="Control/DeathMenu/RetryButton" to="Control" method="_on_retry_button_pressed"]

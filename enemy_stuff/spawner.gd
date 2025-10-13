@@ -30,4 +30,5 @@ func _process(delta: float) -> void:
 
 
 func _on_area_2d_body_entered(body):
-	radius_entered = true
+	if body.name == "Player":
+		radius_entered = true
