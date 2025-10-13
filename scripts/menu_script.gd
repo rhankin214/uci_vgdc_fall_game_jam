@@ -19,3 +19,6 @@ func _physics_process(delta: float) -> void:
 		else:
 			get_tree().paused = true
 			menu.visible = true
+
+func _on_player_died() -> void:
+	$DeathMenu.visible = true
