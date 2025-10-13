@@ -92,6 +92,7 @@ func throw():
 	var Projectile = generic_bottle.instantiate()
 	Projectile.pos = global_position
 	Projectile.pos.y -= 50
+	Projectile.pos.x += 50 * sign(transform.x.x)
 	Projectile.player_speed = velocity.x
 	Projectile.direction = Vector2(1 * sign(transform.x.x), -1)
 	get_parent().add_child(Projectile)

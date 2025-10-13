@@ -1,7 +1,7 @@
 [gd_scene load_steps=17 format=4 uid="uid://dpdeo6xhhc41e"]
 
 [ext_resource type="PackedScene" uid="uid://dwoxkdnlfno8r" path="res://levels/level_parts/base_tiles.tscn" id="1_tbj0x"]
-[ext_resource type="PackedScene" path="res://levels/level_parts/bg_music.tscn" id="1_x7b1y"]
+[ext_resource type="PackedScene" uid="uid://cv86k20rr48cs" path="res://levels/level_parts/bg_music.tscn" id="1_x7b1y"]
 [ext_resource type="PackedScene" uid="uid://efwsmhnrfhhn" path="res://levels/level_parts/background.tscn" id="2_aypnb"]
 [ext_resource type="Texture2D" uid="uid://dwq66qaa7113q" path="res://assets/hell/Hell_Background_with_layers/Top_background(1).png" id="3_lq8y3"]
 [ext_resource type="Texture2D" uid="uid://dpxjko1o3dm63" path="res://assets/hell/Hell_Background_with_layers/Middle_background(2).png" id="4_j1jfi"]
@@ -12,7 +12,7 @@
 [ext_resource type="Script" uid="uid://bqo2p23hs8jc5" path="res://Scripts/menu_script.gd" id="9_xsb1o"]
 [ext_resource type="FontFile" uid="uid://xb2gvg2nmrfr" path="res://assets/fonts/silian-calligraphy-light-personal-regular.otf" id="11_0mc2f"]
 [ext_resource type="PackedScene" uid="uid://dnf3m6hluus15" path="res://enemy_stuff/Skeleton.tscn" id="11_a3seq"]
-[ext_resource type="PackedScene" path="res://levels/level_parts/goal.tscn" id="12_dgia2"]
+[ext_resource type="PackedScene" uid="uid://b7jros851r8cl" path="res://levels/level_parts/goal.tscn" id="12_dgia2"]
 [ext_resource type="FontFile" uid="uid://bgafsvqcrekxk" path="res://assets/fonts/lackluster-demo.ttf" id="12_n5yor"]
 
 [sub_resource type="Theme" id="Theme_3bsnu"]
